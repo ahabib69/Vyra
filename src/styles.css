@@ -7,7 +7,7 @@
 /* BOOMER — compact, optional dancing mascot. Controls appear only on hover/focus. */
 .boomer{position:fixed;z-index:24;left:258px;bottom:17px;width:132px;height:166px;display:grid;place-items:end center;pointer-events:auto;filter:drop-shadow(0 8px 15px #0008)}
 .boomer-halo{position:absolute;left:18px;bottom:7px;width:98px;height:22px;border-radius:50%;background:radial-gradient(ellipse,#55e8e055,transparent 70%);filter:blur(5px)}
-.boomer-character{position:relative;width:118px;height:151px;transform-origin:50% 92%;animation:boomer-groove .72s ease-in-out infinite alternate;pointer-events:none}
+.boomer-character{position:relative;width:118px;height:151px;transform-origin:50% 92%;animation:boomer-choreography 8s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none;will-change:transform}
 .boomer-head{position:absolute;z-index:4;left:23px;top:9px;width:76px;height:70px;border-radius:47% 49% 45% 46%;background:radial-gradient(ellipse at 30% 25%,#a6fff0 0%,#37d7c7 26%,#159d9e 63%,#593bb7 100%);border:2px solid #153c52;box-shadow:inset -8px -8px 0 #30207855,0 3px 0 #142d48;overflow:visible}
 .boomer-head-fur{position:absolute;inset:-4px;border-radius:45% 50% 45% 45%;background:radial-gradient(circle at 10% 28%,#8fffee 0 3px,transparent 4px),radial-gradient(circle at 85% 24%,#b36cff 0 3px,transparent 4px),radial-gradient(circle at 92% 72%,#ff63b9 0 3px,transparent 4px),radial-gradient(circle at 8% 75%,#ffe36a 0 3px,transparent 4px);pointer-events:none}
 .boomer-tuft{position:absolute;z-index:2;top:-10px;width:16px;height:18px;border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#ffdc5c,#ff8b32);transform:rotate(20deg)}
@@ -36,14 +36,14 @@
 .boomer-vest:before{content:"";position:absolute;left:4px;top:-3px;width:26px;height:8px;border-top:4px solid #ff9a36;border-radius:50%}
 .boomer-vest span{position:absolute;right:1px;bottom:1px;color:#fff1b8;font:700 9px 'Space Grotesk';text-shadow:0 1px 3px #9e3d22}
 .boomer-arm{position:absolute;z-index:2;top:77px;width:17px;height:39px;border-radius:12px;background:linear-gradient(90deg,#23bdb4,#7049c2);border:2px solid #1c4154;transform-origin:50% 9%;pointer-events:none}
-.boomer-arm-left{left:21px;animation:boomer-arm-left .52s ease-in-out infinite alternate}
-.boomer-arm-right{right:11px;animation:boomer-arm-right .52s ease-in-out infinite alternate}
+.boomer-arm-left{left:21px;animation:boomer-left-choreo 8s ease-in-out infinite;transform-origin:50% 9%}
+.boomer-arm-right{right:11px;animation:boomer-right-choreo 8s ease-in-out infinite;transform-origin:50% 9%}
 .boomer-glove{position:absolute;z-index:5;top:106px;width:20px;height:17px;border-radius:45% 45% 40% 40%;background:radial-gradient(circle at 45% 35%,#fff,#ffdf59 58%,#f4a72f);border:1px solid #8d5b31;pointer-events:none}
 .glove-left{left:14px}.glove-right{right:4px}
 .boomer-pants{position:absolute;z-index:2;left:36px;top:116px;width:47px;height:26px;display:flex;gap:5px}
 .boomer-pants i{flex:1;border-radius:3px 3px 9px 9px;background:linear-gradient(90deg,#5838b6,#9368ed 50%,#4b2b9e);border-bottom:3px solid #f4c94f;transform-origin:50% 0}
-.boomer-pants i:first-child{transform:rotate(9deg);animation:boomer-step .45s ease-in-out infinite alternate}
-.boomer-pants i:last-child{transform:rotate(-9deg);animation:boomer-step .45s ease-in-out infinite alternate-reverse}
+.boomer-pants i:first-child{transform:rotate(9deg);animation:boomer-leg-left 8s ease-in-out infinite}
+.boomer-pants i:last-child{transform:rotate(-9deg);animation:boomer-leg-right 8s ease-in-out infinite}
 .boomer-shoe{position:absolute;z-index:5;top:137px;width:29px;height:13px;border-radius:10px 9px 6px 7px;background:linear-gradient(150deg,#fff,#d9e9f1 68%,#ff8b31);border:2px solid #29354d;pointer-events:none}
 .shoe-left{left:22px;transform:rotate(9deg)}.shoe-right{right:13px;transform:rotate(-8deg)}
 .boomer-tail{position:absolute;z-index:1;left:91px;bottom:44px;width:23px;height:15px;border-radius:50%;border:5px solid #b34bd5;border-left-color:transparent;transform:rotate(25deg);animation:boomer-tail .55s ease-in-out infinite alternate}
@@ -52,6 +52,30 @@
 .boomer-tools button:hover{background:#42dccc20;color:#8fffee}
 .boomer:hover .boomer-tools,.boomer:focus-within .boomer-tools{opacity:1;transform:translateX(0);pointer-events:auto}
 .boomer-1 .boomer-head,.boomer-1 .boomer-torso{filter:hue-rotate(35deg)}.boomer-2 .boomer-head,.boomer-2 .boomer-torso{filter:hue-rotate(85deg)}.boomer-3 .boomer-head,.boomer-3 .boomer-torso{filter:hue-rotate(150deg)}.boomer-4 .boomer-head,.boomer-4 .boomer-torso{filter:hue-rotate(215deg)}
-@keyframes boomer-groove{from{transform:translateY(1px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}@keyframes boomer-arm-left{from{transform:rotate(36deg)}to{transform:rotate(-43deg)}}@keyframes boomer-arm-right{from{transform:rotate(-42deg)}to{transform:rotate(40deg)}}@keyframes boomer-step{from{transform:rotate(12deg) translateY(0)}to{transform:rotate(-12deg) translateY(-3px)}}@keyframes boomer-tail{to{transform:rotate(-20deg) scale(1.12)}}@keyframes boomer-eq{to{height:4px}}@keyframes boomer-pulse{to{transform:scale(1.35);box-shadow:0 0 14px #ffe36d}}
-@media(prefers-reduced-motion:reduce){.boomer-character,.boomer-tail,.boomer-eq i,.boomer-disc,.boomer-pants i,.boomer-arm{animation:none!important}}
+@keyframes boomer-choreography{
+0%,8%{transform:translate(0,0) rotate(-3deg) scale(1)}
+10%,18%{transform:translateY(-8px) rotate(3deg) scale(1.025)}
+20%,34%{transform:translateX(5px) rotate(8deg) scale(1)}
+36%,48%{transform:translateX(-5px) rotate(-8deg) scale(1)}
+50%,60%{transform:translateY(-4px) rotate(0) scale(1.035)}
+62%,74%{transform:translateX(-10px) rotate(-5deg) scaleX(.97)}
+76%,82%{transform:translateX(10px) rotate(5deg) scaleX(.97)}
+84%{transform:translateY(-5px) rotate(0) scale(1.04)}
+92%{transform:translateY(-3px) rotate(360deg) scale(1.04)}
+100%{transform:translate(0,0) rotate(360deg) scale(1)}
+}
+@keyframes boomer-left-choreo{
+0%,8%{transform:rotate(38deg)}10%,18%{transform:rotate(-72deg)}20%,34%{transform:rotate(-105deg)}36%,48%{transform:rotate(28deg)}50%,60%{transform:rotate(-58deg)}62%,74%{transform:rotate(75deg)}76%,82%{transform:rotate(-35deg)}84%,100%{transform:rotate(-125deg)}
+}
+@keyframes boomer-right-choreo{
+0%,8%{transform:rotate(-35deg)}10%,18%{transform:rotate(68deg)}20%,34%{transform:rotate(105deg)}36%,48%{transform:rotate(-28deg)}50%,60%{transform:rotate(58deg)}62%,74%{transform:rotate(-75deg)}76%,82%{transform:rotate(35deg)}84%,100%{transform:rotate(125deg)}
+}
+@keyframes boomer-leg-left{
+0%,8%{transform:rotate(8deg) translateY(0)}10%,18%{transform:rotate(14deg) translateY(-5px)}20%,34%{transform:rotate(23deg) translateY(0)}36%,48%{transform:rotate(-14deg) translateY(-3px)}50%,60%{transform:rotate(10deg) translateY(-5px)}62%,74%{transform:rotate(-30deg) translateY(2px)}76%,82%{transform:rotate(22deg) translateY(-3px)}84%,100%{transform:rotate(0) translateY(-5px)}
+}
+@keyframes boomer-leg-right{
+0%,8%{transform:rotate(-8deg) translateY(0)}10%,18%{transform:rotate(-14deg) translateY(-2px)}20%,34%{transform:rotate(-15deg) translateY(-3px)}36%,48%{transform:rotate(23deg) translateY(0)}50%,60%{transform:rotate(-10deg) translateY(-3px)}62%,74%{transform:rotate(22deg) translateY(-3px)}76%,82%{transform:rotate(-30deg) translateY(2px)}84%,100%{transform:rotate(0) translateY(-5px)}
+}
+@keyframes boomer-tail{to{transform:rotate(-20deg) scale(1.12)}}@keyframes boomer-eq{to{height:4px}}@keyframes boomer-pulse{to{transform:scale(1.35);box-shadow:0 0 14px #ffe36d}}
+@media(prefers-reduced-motion:reduce){.boomer-character,.boomer-tail,.boomer-eq i,.boomer-disc,.boomer-pants i,.boomer-arm{animation:none!important;transform:none!important}}
 @media(max-width:700px){.boomer{left:7px;bottom:9px;transform:scale(.82);transform-origin:bottom left}.boomer-tools{left:95px;bottom:16px}}
