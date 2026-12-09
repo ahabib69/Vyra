@@ -26,7 +26,22 @@ export default function App() {
   const [items,setItems]=useState(fallback), [query,setQuery]=useState(''), [active,setActive]=useState('For you');
   const [loading,setLoading]=useState(false), [error,setError]=useState(''), [selected,setSelected]=useState(null);
   const [saved,setSaved]=useState(readWatchlist);
-  const [mobileOpen,setMobileOpen]=useState(false), [apiReady,setApiReady]=useState(false), [playerMinimized,setPlayerMinimized]=useState(false);\n  const [playerPosition,setPlayerPosition]=useState(null), [playerDragging,setPlayerDragging]=useState(false);\n  const dragRef=useRef(null);\n  function startPlayerDrag(event){\n    if(event.button!==0 || event.target.closest('button')) return;\n    const rect=event.currentTarget.parentElement.getBoundingClientRect();\n    dragRef.current={pointerX:event.clientX,pointerY:event.clientY,left:rect.left,top:rect.top};\n    setPlayerDragging(true);\n    event.preventDefault();\n  }\n  useEffect(()=>{\n    function move(event){if(!dragRef.current)return;const d=dragRef.current;const width=document.querySelector('.watch-float')?.offsetWidth||600;const height=document.querySelector('.watch-float')?.offsetHeight||300;setPlayerPosition({left:Math.max(8,Math.min(window.innerWidth-width-8,d.left+event.clientX-d.pointerX)),top:Math.max(8,Math.min(window.innerHeight-height-8,d.top+event.clientY-d.pointerY))});}\n    function stop(){if(dragRef.current){dragRef.current=null;setPlayerDragging(false);}}\n    window.addEventListener('pointermove',move);window.addEventListener('pointerup',stop);\n    return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',stop);};\n  },[]);
+  const [mobileOpen,setMobileOpen]=useState(false), [apiReady,setApiReady]=useState(false), [playerMinimized,setPlayerMinimized]=useState(false);
+  const [playerPosition,setPlayerPosition]=useState(null), [playerDragging,setPlayerDragging]=useState(false);
+  const dragRef=useRef(null);
+  function startPlayerDrag(event){
+    if(event.button!==0 || event.target.closest('button')) return;
+    const rect=event.currentTarget.parentElement.getBoundingClientRect();
+    dragRef.current={pointerX:event.clientX,pointerY:event.clientY,left:rect.left,top:rect.top};
+    setPlayerDragging(true);
+    event.preventDefault();
+  }
+  useEffect(()=>{
+    function move(event){if(!dragRef.current)return;const d=dragRef.current;const width=document.querySelector('.watch-float')?.offsetWidth||600;const height=document.querySelector('.watch-float')?.offsetHeight||300;setPlayerPosition({left:Math.max(8,Math.min(window.innerWidth-width-8,d.left+event.clientX-d.pointerX)),top:Math.max(8,Math.min(window.innerHeight-height-8,d.top+event.clientY-d.pointerY))});}
+    function stop(){if(dragRef.current){dragRef.current=null;setPlayerDragging(false);}}
+    window.addEventListener('pointermove',move);window.addEventListener('pointerup',stop);
+    return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',stop);};
+  },[]);
   useEffect(()=>{try { window.localStorage.setItem('vyra-watchlist',JSON.stringify(saved)); } catch { /* Watchlist remains available for this session. */ }},[saved]);
   async function search(term=query, cat=active) {
     setLoading(true); setError('');
