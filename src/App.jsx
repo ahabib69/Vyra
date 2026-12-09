@@ -3,6 +3,15 @@ import { Search, Play, Plus, Check, X, ArrowUpRight, Sparkles, Film, Music2, Com
 
 const categories = ['For you', 'Music', 'Gaming', 'Movies', 'Live', 'Podcasts', 'Learning'];
 const queries = { 'For you': 'trending music videos', Music: 'new music videos', Gaming: 'gaming highlights', Movies: 'movie trailers', Live: 'live music performances', Podcasts: 'video podcasts', Learning: 'creative learning videos' };
+function readWatchlist() {
+  try {
+    const value = JSON.parse(window.localStorage.getItem('vyra-watchlist') || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
 const fallback = [
   { id:'jfKfPfyJRdk', title:'lofi hip hop radio 📚 - beats to relax / study to', channel:'Lofi Girl', thumbnail:'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg' },
   { id:'5qap5aO4i9A', title:'lofi hip hop radio — beats to relax / study to', channel:'Lofi Girl', thumbnail:'https://i.ytimg.com/vi/5qap5aO4i9A/hqdefault.jpg' },
@@ -15,9 +24,9 @@ const fallback = [
 export default function App() {
   const [items,setItems]=useState(fallback), [query,setQuery]=useState(''), [active,setActive]=useState('For you');
   const [loading,setLoading]=useState(false), [error,setError]=useState(''), [selected,setSelected]=useState(null);
-  const [saved,setSaved]=useState(()=>JSON.parse(localStorage.getItem('vyra-watchlist')||'[]'));
+  const [saved,setSaved]=useState(readWatchlist);
   const [mobileOpen,setMobileOpen]=useState(false), [apiReady,setApiReady]=useState(false);
-  useEffect(()=>{localStorage.setItem('vyra-watchlist',JSON.stringify(saved));},[saved]);
+  useEffect(()=>{try { window.localStorage.setItem('vyra-watchlist',JSON.stringify(saved)); } catch { /* Watchlist remains available for this session. */ }},[saved]);
   async function search(term=query, cat=active) {
     setLoading(true); setError('');
     try {
