@@ -1,95 +1,28 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
 import AdSenseBanner from './components/AdSenseBanner.jsx';
-import { Search, Play, Plus, Check, X, ArrowUpRight, Sparkles, Film, Music2, Compass, Bookmark, Menu, ExternalLink, LoaderCircle, Minus, Maximize2, SkipForward } from 'lucide-react';
-
-const categories = ['For you', 'Music', 'Gaming', 'Movies', 'Live', 'Podcasts', 'Learning'];
-const queries = { 'For you': 'trending music videos', Music: 'new music videos', Gaming: 'gaming highlights', Movies: 'movie trailers', Live: 'live music performances', Podcasts: 'video podcasts', Learning: 'creative learning videos' };
-function readWatchlist() {
-  try {
-    const value = JSON.parse(window.localStorage.getItem('vyra-watchlist') || '[]');
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
-  }
-}
-
-const fallback = [
-  { id:'jfKfPfyJRdk', title:'lofi hip hop radio 📚 - beats to relax / study to', channel:'Lofi Girl', thumbnail:'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg' },
-  { id:'5qap5aO4i9A', title:'lofi hip hop radio — beats to relax / study to', channel:'Lofi Girl', thumbnail:'https://i.ytimg.com/vi/5qap5aO4i9A/hqdefault.jpg' },
-  { id:'DWcJFNfaw9c', title:'Interstellar Main Theme', channel:'Hans Zimmer', thumbnail:'https://i.ytimg.com/vi/DWcJFNfaw9c/hqdefault.jpg' },
-  { id:'kJQP7kiw5Fk', title:'Luis Fonsi - Despacito ft. Daddy Yankee', channel:'Luis Fonsi', thumbnail:'https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg' },
-  { id:'fLexgOxsZu0', title:'The Weeknd - Blinding Lights', channel:'The Weeknd', thumbnail:'https://i.ytimg.com/vi/fLexgOxsZu0/hqdefault.jpg' },
-  { id:'hT_nvWreIhg', title:'OneRepublic - Counting Stars', channel:'OneRepublic', thumbnail:'https://i.ytimg.com/vi/hT_nvWreIhg/hqdefault.jpg' }
-];
-
-export default function App() {
-  const [items,setItems]=useState(fallback), [query,setQuery]=useState(''), [active,setActive]=useState('For you');
-  const [loading,setLoading]=useState(false), [error,setError]=useState(''), [selected,setSelected]=useState(null);
-  const [saved,setSaved]=useState(readWatchlist);
-  const [mobileOpen,setMobileOpen]=useState(false), [apiReady,setApiReady]=useState(false), [playerMinimized,setPlayerMinimized]=useState(false);
-  const [playerPosition,setPlayerPosition]=useState(null), [playerDragging,setPlayerDragging]=useState(false);
-  const dragRef=useRef(null);
-  function startPlayerDrag(event){
-    if(event.button!==0 || event.target.closest('button')) return;
-    const rect=event.currentTarget.parentElement.getBoundingClientRect();
-    dragRef.current={pointerX:event.clientX,pointerY:event.clientY,left:rect.left,top:rect.top};
-    setPlayerDragging(true);
-    event.preventDefault();
-  }
-  useEffect(()=>{
-    function move(event){if(!dragRef.current)return;const d=dragRef.current;const width=document.querySelector('.watch-float')?.offsetWidth||600;const height=document.querySelector('.watch-float')?.offsetHeight||300;setPlayerPosition({left:Math.max(8,Math.min(window.innerWidth-width-8,d.left+event.clientX-d.pointerX)),top:Math.max(8,Math.min(window.innerHeight-height-8,d.top+event.clientY-d.pointerY))});}
-    function stop(){if(dragRef.current){dragRef.current=null;setPlayerDragging(false);}}
-    window.addEventListener('pointermove',move);window.addEventListener('pointerup',stop);
-    return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',stop);};
-  },[]);
-  useEffect(()=>{try { window.localStorage.setItem('vyra-watchlist',JSON.stringify(saved)); } catch { /* Watchlist remains available for this session. */ }},[saved]);
-  async function search(term=query, cat=active) {
-    setLoading(true); setError('');
-    try {
-      const params=new URLSearchParams({q:term.trim()||queries[cat]||'trending videos'});
-      const response=await fetch('/api/search?'+params);
-      const data=await response.json();
-      if(!response.ok) throw new Error(data.error||'Search unavailable');
-      setItems(data.videos); setApiReady(true);
-    } catch(e) { setError(e.message); if(!apiReady && !term.trim()) setItems(fallback); }
-    finally {setLoading(false);}
-  }
-  function chooseCategory(cat){setActive(cat);setMobileOpen(false);search('',cat);}
-  function toggleSave(video){setSaved(old=>old.some(v=>v.id===video.id)?old.filter(v=>v.id!==video.id):[video,...old]);}
-  const hero=items[0]||fallback[0];
-  const shown=useMemo(()=>items,[items]);
-  const recommendations=useMemo(()=>items.filter(v=>v.id!==selected?.id).slice(0,5),[items,selected]);
-  function playNext(video){setSelected(video);setPlayerMinimized(false);}
-  return <div className="app-shell">
-    <aside className={mobileOpen?'sidebar open':'sidebar'}>
-      <a className="brand" href="#"><span className="brand-mark">V</span><span>VYRA<small>WATCH BEYOND</small></span></a>
-      <div className="side-label">DISCOVER</div>
-      {categories.map((c,i)=><button key={c} className={'nav-item '+(active===c?'active':'')} onClick={()=>chooseCategory(c)}>{i===0?<Compass/>:i===1?<Music2/>:<Film/>}{c}</button>)}
-      <div className="side-label saved-label">YOUR SPACE</div>
-      <button className="nav-item" onClick={()=>{setItems(saved);setActive('Watchlist');setMobileOpen(false);}}><Bookmark/>Watchlist <span className="count">{saved.length}</span></button>
-      <div className="sidebar-bottom"><div className="upgrade-card"><Sparkles/><b>Your next rabbit hole awaits.</b><p>Find something worth staying up for.</p><button onClick={()=>search('cinematic short films','For you')}>Explore now <ArrowUpRight size={15}/></button></div><a className="asol" href="https://asad-solvency-ai.vercel.app" target="_blank" rel="noreferrer">ASAD SOLVENCY AI <ExternalLink size={13}/></a></div>
-    </aside>
-    <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(!mobileOpen)}><Menu/></button><div className="crumb">Discover <span>/</span> <b>{active}</b></div><form className="search" onSubmit={e=>{e.preventDefault();search(query);}}><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search videos, creators, moods..."/><kbd>ENTER</kbd></form><div className="avatar">V</div></header>
-      <AdSenseBanner />
-      <section className="welcome"><div><div className="eyebrow"><span className="pulse"/> YOUR PERSONAL WATCH UNIVERSE</div><h1>Watch beyond.<br/><em>Feel everything.</em></h1><p>A universe of stories, sounds and moments. Find your next obsession.</p></div><div className="welcome-orb"><div className="orb-core">V</div></div></section>
-      <section className="hero-card"><img src={hero.thumbnail||fallback[0].thumbnail} alt="Featured video"/><div className="hero-shade"/><div className="hero-content"><span className="feature-tag"><Sparkles size={13}/> FEATURED DISCOVERY</span><h2>{hero.title}</h2><p>{hero.channel}</p><button className="primary-btn" onClick={()=>setSelected(hero)}><Play size={17} fill="currentColor"/> Watch now</button></div></section>
-      <div className="section-head"><div><div className="eyebrow">CURATED FOR YOUR MOMENT</div><h2>Explore the <em>unknown.</em></h2></div><span className="result-count">{shown.length} discoveries</span></div>
-      {error&&<div className="notice">{error} <button onClick={()=>search()}>Retry</button></div>}
-      <div className="video-grid">{loading?<div className="loading"><LoaderCircle className="spin"/> Finding your next watch...</div>:shown.map((v,i)=><article className="video-card" key={v.id}><button className="thumb" onClick={()=>setSelected(v)}><img src={v.thumbnail} alt="" loading="lazy"/><span className="play-overlay"><Play fill="currentColor"/></span><span className="index">0{i+1}</span></button><div className="video-meta"><div><h3 onClick={()=>setSelected(v)}>{v.title}</h3><p>{v.channel}</p></div><button className="save-btn" title="Save to watchlist" onClick={()=>toggleSave(v)}>{saved.some(x=>x.id===v.id)?<Check/>:<Plus/>}</button></div></article>)}</div>
-      {!loading&&shown.length===0&&!error&&<div className="empty">Nothing here yet. Try another search.</div>}
-      <footer>VYRA <span>•</span> Watch Beyond. Feel Everything. <span className="footer-right">Discover responsibly · Videos hosted by YouTube</span></footer>
-    </main>
-    {selected&&<section className={'watch-float '+(playerMinimized?'is-minimized ':'')+(playerDragging?'is-dragging':'')} style={playerPosition?{left:playerPosition.left,top:playerPosition.top,right:'auto',bottom:'auto'}:undefined} aria-label="VYRA floating video player">
-      <div className="watch-float-top" onPointerDown={startPlayerDrag} title="Drag to move · Resize from the bottom-right corner"><div className="watch-live-dot"/> <span>NOW PLAYING</span><b>{selected.channel}</b><div className="watch-actions"><button title={playerMinimized?'Expand player':'Minimize player'} onClick={()=>setPlayerMinimized(v=>!v)}>{playerMinimized?<Maximize2 size={15}/>:<Minus size={15}/>}</button><button title="Close player" onClick={()=>setSelected(null)}><X size={16}/></button></div></div>
-      {!playerMinimized&&<div className="watch-float-body">
-        <div className="watch-screen"><iframe src={'https://www.youtube-nocookie.com/embed/'+selected.id+'?autoplay=1&rel=0'} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/><div className="watch-screen-meta"><div><h2>{selected.title}</h2><p>{selected.channel}</p></div><button className="watch-save" title="Save to watchlist" onClick={()=>toggleSave(selected)}>{saved.some(x=>x.id===selected.id)?<Check size={16}/>:<Plus size={16}/>}</button></div></div>
-        <aside className="watch-next"><div className="watch-next-heading"><div><small>KEEP THE MOMENT</small><h3>Up next <span>✦</span></h3></div><span>{recommendations.length} picks</span></div>
-          {recommendations.map((video,index)=><button className="watch-recommendation" key={video.id} onClick={()=>playNext(video)}><span className="watch-rec-thumb"><img src={video.thumbnail} alt=""/><i>{index+1}</i></span><span className="watch-rec-copy"><b>{video.title}</b><small>{video.channel}</small></span><Play size={13} className="watch-rec-play"/></button>)}
-          {recommendations.length===0&&<p className="watch-empty">More discoveries are on the way.</p>}
-          <button className="watch-next-search" onClick={()=>{setSelected(null);document.querySelector('.search input')?.focus();}}>Discover something else <ArrowUpRight size={13}/></button>
-        </aside>
-      </div>}
-    </section>}
-  </div>;
-}
+import {Search,Play,Plus,Check,X,Sparkles,Film,Music2,Compass,Bookmark,Menu,ExternalLink,LoaderCircle,Minus,Maximize2,ArrowUpRight,Shuffle,Clock3,ChevronRight} from 'lucide-react';
+const categories=['For you','Music','Gaming','Movies','Live','Podcasts','Learning'];
+const queries={'For you':'trending music videos',Music:'new music videos',Gaming:'gaming highlights',Movies:'movie trailers',Live:'live music performances',Podcasts:'video podcasts',Learning:'creative learning videos'};
+const fallback=[['jfKfPfyJRdk','lofi hip hop radio — beats to relax / study to','Lofi Girl'],['DWcJFNfaw9c','Interstellar — Main Theme','Hans Zimmer'],['fLexgOxsZu0','The Weeknd — Blinding Lights','The Weeknd'],['hT_nvWreIhg','OneRepublic — Counting Stars','OneRepublic'],['kJQP7kiw5Fk','Luis Fonsi — Despacito','Luis Fonsi'],['5qap5aO4i9A','lofi hip hop radio — chill beats','Lofi Girl']].map(([id,title,channel])=>({id,title,channel,thumbnail:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'}));
+function read(key){try{const x=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
+export default function App(){
+const [items,setItems]=useState(fallback),[query,setQuery]=useState(''),[active,setActive]=useState('For you'),[loading,setLoading]=useState(false),[error,setError]=useState(''),[selected,setSelected]=useState(null),[saved,setSaved]=useState(()=>read('vyra-watchlist')),[history,setHistory]=useState(()=>read('vyra-history')),[mobileOpen,setMobileOpen]=useState(false),[minimized,setMinimized]=useState(false),[position,setPosition]=useState(null),[dragging,setDragging]=useState(false),[toast,setToast]=useState('');const drag=useRef(null),req=useRef(null);
+useEffect(()=>{localStorage.setItem('vyra-watchlist',JSON.stringify(saved))},[saved]);useEffect(()=>{localStorage.setItem('vyra-history',JSON.stringify(history.slice(0,18)))},[history]);useEffect(()=>{search('','For you')},[]);
+useEffect(()=>{function move(e){if(!drag.current)return;const d=drag.current,el=document.querySelector('.watch-float'),w=el?.offsetWidth||650,h=el?.offsetHeight||400;setPosition({left:Math.max(8,Math.min(innerWidth-w-8,d.left+e.clientX-d.x)),top:Math.max(8,Math.min(innerHeight-h-8,d.top+e.clientY-d.y))})}function stop(){if(drag.current){drag.current=null;setDragging(false)}}window.addEventListener('pointermove',move);window.addEventListener('pointerup',stop);return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',stop)}},[]);
+useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),2300);return()=>clearTimeout(t)},[toast]);
+async function search(term=query,cat=active){req.current?.abort();const c=new AbortController();req.current=c;setLoading(true);setError('');try{const r=await fetch('/api/search?'+new URLSearchParams({q:term.trim()||queries[cat]||'trending videos'}),{signal:c.signal}),d=await r.json();if(!r.ok)throw Error(d.error||'Search unavailable');setItems(Array.isArray(d.videos)?d.videos:[])}catch(e){if(e.name!=='AbortError'){setError(e.message);if(!term.trim())setItems(fallback)}}finally{if(req.current===c)setLoading(false)}}
+function play(v){setSelected(v);setMinimized(false);setHistory(h=>[v,...h.filter(x=>x.id!==v.id)].slice(0,18))}
+function save(v){const exists=saved.some(x=>x.id===v.id);setSaved(s=>exists?s.filter(x=>x.id!==v.id):[v,...s]);setToast(exists?'Removed from watchlist':'Saved to watchlist')}
+function surprise(){const p=items.length?items:fallback;play(p[Math.floor(Math.random()*p.length)]);setToast('A little mystery, just for you ✦')}
+const hero=items[0]||fallback[0],next=useMemo(()=>items.filter(v=>v.id!==selected?.id).slice(0,5),[items,selected]),rails=[{title:'Trending tonight',label:'THE INTERNET IS WATCHING',list:items.slice(0,8)},{title:'Hidden masterpieces',label:'LESSER-KNOWN, DEEPLY LOVED',list:items.slice(3,11)},{title:'Recently discovered',label:'YOUR RECENT RABBIT HOLES',list:history.slice(0,8)}].filter(x=>x.list.length);
+function dragStart(e){if(e.button!==0||e.target.closest('button'))return;const r=e.currentTarget.parentElement.getBoundingClientRect();drag.current={x:e.clientX,y:e.clientY,left:r.left,top:r.top};setDragging(true);e.preventDefault()}
+return <div className="vyra-app"><div className="grain"/><aside className={'sidebar '+(mobileOpen?'open':'')}><a className="brand" href="#"><span className="brand-symbol">V</span><span>VYRA<small>ESCAPE THE ORDINARY</small></span></a><div className="side-label">YOUR UNIVERSE</div>{categories.map((c,i)=><button key={c} className={'nav-item '+(active===c?'active':'')} onClick={()=>{setActive(c);setQuery('');setMobileOpen(false);search('',c)}}>{i===0?<Compass/>:i===1?<Music2/>:<Film/>}{c}</button>)}<div className="side-label side-space">YOUR COLLECTION</div><button className="nav-item" onClick={()=>{setActive('Watchlist');setItems(saved);setMobileOpen(false)}}><Bookmark/>Watchlist <span className="count">{saved.length}</span></button><button className="nav-item" onClick={()=>{setActive('History');setItems(history);setMobileOpen(false)}}><Clock3/>Recently watched</button><div className="sidebar-bottom"><div className="mystery-card"><Sparkles/><small>DON'T KNOW WHAT TO WATCH?</small><b>Let fate decide.</b><p>One unexpected discovery. Zero overthinking.</p><button onClick={surprise}>Open mystery box <ArrowUpRight size={14}/></button></div><a className="asol" href="https://asad-solvency-ai.vercel.app" target="_blank" rel="noreferrer">ASAD SOLVENCY AI <ExternalLink size={12}/></a></div></aside>
+<main className="main"><header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(x=>!x)}><Menu/></button><div className="crumb">VYRA <span>/</span> <b>{active}</b></div><form className="search" onSubmit={e=>{e.preventDefault();setActive('Search');search(query,'For you')}}><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search titles, creators, moods..."/><kbd>ENTER</kbd></form><button className="profile-chip" onClick={()=>setToast('Your watchlist is saved on this device.')}>V</button></header><AdSenseBanner/>
+<section className="hero-intro"><div className="intro-copy"><div className="eyebrow"><i/> YOUR PERSONAL WATCH UNIVERSE</div><h1>Escape the<br/><em>ordinary.</em></h1><p>Not just something to watch. Something to feel.<br/>Find the story you didn't know you needed.</p><div className="intro-actions"><button className="gold-button" onClick={()=>play(hero)}><Play size={15} fill="currentColor"/> Start exploring</button><button className="quiet-button" onClick={surprise}><Shuffle size={14}/> Surprise me</button></div></div><div className="hero-art"><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-glass"><span>V</span></div><i className="star-one">✳</i><i className="star-two">✦</i></div><div className="hero-caption"><span>01 / INFINITE DISCOVERY</span><span>SCROLL TO WANDER ↓</span></div></section>
+<section className="featured"><img src={hero.thumbnail||fallback[0].thumbnail} alt="Featured discovery"/><div className="featured-overlay"/><div className="featured-copy"><span className="feature-tag"><Sparkles size={12}/> TONIGHT'S FEATURED DISCOVERY</span><h2>{hero.title}</h2><p>{hero.channel||'VYRA selection'} · A story worth staying for.</p><div className="feature-actions"><button className="gold-button" onClick={()=>play(hero)}><Play size={15} fill="currentColor"/> Watch now</button><button className="round-save" onClick={()=>save(hero)}>{saved.some(v=>v.id===hero.id)?<Check/>:<Plus/>}</button></div></div><div className="featured-index">VYRA SELECTS <b>001</b></div></section>
+<div className="section-title"><div><span className="eyebrow">A WORLD OF YOUR OWN</span><h2>{active==='Watchlist'?'Saved for':active==='For you'?'Find your next':'Explore the'} <em>obsession.</em></h2></div><span className="result-count">{items.length} discoveries</span></div>
+{error&&<div className="notice">{error}<button onClick={()=>search()}>Try again</button></div>}{loading?<div className="loading"><LoaderCircle className="spin"/> Curating your next discovery...</div>:items.length===0?<div className="empty">Nothing here yet. Search for something new or explore another category.</div>:<div className="video-grid">{items.map((v,i)=><article className="video-card" key={v.id}><button className="thumb" onClick={()=>play(v)}><img src={v.thumbnail||'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'} alt="" loading="lazy"/><span className="thumb-shade"/><span className="play-overlay"><Play fill="currentColor"/></span><span className="index">0{i+1}</span></button><div className="video-meta"><div><h3 onClick={()=>play(v)}>{v.title}</h3><p>{v.channel||'YouTube creator'}</p></div><button className="save-btn" onClick={()=>save(v)} title="Save to watchlist">{saved.some(x=>x.id===v.id)?<Check/>:<Plus/>}</button></div></article>)}</div>}
+{rails.map(rail=><section className="discovery-rail" key={rail.title}><div className="rail-heading"><div><span className="eyebrow">{rail.label}</span><h2>{rail.title}<em>.</em></h2></div><button onClick={()=>{setItems(rail.list);setActive(rail.title)}}>View collection <ChevronRight size={15}/></button></div><div className="rail-track">{rail.list.map(v=><button className="rail-card" key={v.id} onClick={()=>play(v)}><span className="rail-image"><img src={v.thumbnail||'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'} alt="" loading="lazy"/><i><Play size={16} fill="currentColor"/></i></span><b>{v.title}</b><small>{v.channel}</small></button>)}</div></section>)}
+<section className="beyond-card"><div><span className="eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>Go beyond<br/><em>the algorithm.</em></h2><p>Let curiosity take the wheel. Your next favourite thing is one click away.</p><button className="gold-button" onClick={surprise}><Sparkles size={14}/> Open the mystery box</button></div><div className="beyond-orb">✦</div></section><footer><b>VYRA</b><span>WATCH BEYOND. FEEL EVERYTHING.</span><small>Discover responsibly · Videos hosted by YouTube</small></footer></main>
+{selected&&<section className={'watch-float '+(minimized?'is-minimized ':'')+(dragging?'is-dragging':'')} style={position?{left:position.left,top:position.top,right:'auto',bottom:'auto'}:undefined}><div className="watch-float-top" onPointerDown={dragStart} title="Drag to move · Resize from bottom-right"><i/> NOW PLAYING <b>{selected.channel}</b><div className="watch-actions"><button onClick={()=>setMinimized(x=>!x)}>{minimized?<Maximize2 size={15}/>:<Minus size={15}/>}</button><button onClick={()=>setSelected(null)}><X size={16}/></button></div></div>{!minimized&&<div className="watch-float-body"><div className="watch-screen"><iframe src={'https://www.youtube-nocookie.com/embed/'+selected.id+'?autoplay=1&rel=0'} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/><div className="watch-screen-meta"><div><h2>{selected.title}</h2><p>{selected.channel}</p></div><button className="watch-save" onClick={()=>save(selected)}>{saved.some(x=>x.id===selected.id)?<Check/>:<Plus/>}</button></div></div><aside className="watch-next"><div className="watch-next-heading"><div><small>KEEP THE MOMENT</small><h3>Up next <span>✦</span></h3></div><span>{next.length} picks</span></div>{next.map((v,i)=><button className="watch-recommendation" key={v.id} onClick={()=>play(v)}><span className="watch-rec-thumb"><img src={v.thumbnail} alt=""/><i>{i+1}</i></span><span className="watch-rec-copy"><b>{v.title}</b><small>{v.channel}</small></span><Play size={13}/></button>)}<button className="watch-next-search" onClick={()=>{setSelected(null);document.querySelector('.search input')?.focus()}}>Discover something else <ArrowUpRight size={13}/></button></aside></div>}</section>}
+{toast&&<div className="vyra-toast"><Sparkles size={14}/>{toast}</div>}</div>}
