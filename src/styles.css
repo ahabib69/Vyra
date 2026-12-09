@@ -67,3 +67,38 @@
 .watch-float.is-minimized .watch-float-top{padding-bottom:0;height:23px}
 @media(max-width:900px){.watch-float{width:min(920px,calc(100vw - 250px));right:14px;bottom:14px}.watch-float-body{grid-template-columns:minmax(0,1.35fr) minmax(230px,.85fr)}.watch-rec-thumb{width:60px}}
 @media(max-width:700px){.watch-float{width:calc(100vw - 20px);right:10px;bottom:10px;padding:9px;border-radius:15px}.watch-float-body{grid-template-columns:1fr;gap:7px}.watch-next{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:0}.watch-next-heading{grid-column:1/-1;margin:0 0 2px}.watch-recommendation{margin:0;padding:5px;gap:6px}.watch-rec-thumb{width:62px}.watch-rec-copy b{font-size:8px}.watch-next-search{grid-column:1/-1;margin:0}.watch-screen-meta h2{font-size:10px}}
+
+
+/* Resizable + draggable floating player */
+.watch-float{
+  height:min(470px,calc(100vh - 44px));
+  min-width:320px;
+  min-height:280px;
+  max-height:calc(100vh - 16px);
+  resize:both;
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#7660b8 transparent;
+}
+.watch-float-top{cursor:grab;touch-action:none;user-select:none}
+.watch-float-top:active{cursor:grabbing}
+.watch-float.is-dragging{
+  border-color:#c4a4ff;
+  animation:watchNeonMove .8s ease-in-out infinite alternate;
+  will-change:left,top,box-shadow;
+}
+@keyframes watchNeonMove{
+  from{box-shadow:0 18px 65px #000b,0 0 14px #8b5cff55,0 0 3px #54dfff66;border-color:#9d7bff}
+  to{box-shadow:0 22px 78px #000c,0 0 34px #a45cffaa,0 0 12px #43dcff99;border-color:#6fe8ff}
+}
+.watch-float-body{height:calc(100% - 27px);min-height:0}
+.watch-screen{display:flex;flex-direction:column;min-height:0}
+.watch-screen>iframe{flex:1;min-height:120px;height:calc(100% - 48px);aspect-ratio:auto}
+.watch-screen-meta{flex:none}
+.watch-next{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7660b8 transparent}
+@media(max-width:700px){
+  .watch-float{min-width:280px;width:calc(100vw - 20px);height:min(72vh,650px);min-height:300px;max-height:calc(100vh - 20px)}
+  .watch-float-body{height:calc(100% - 27px);grid-template-rows:auto minmax(0,1fr)}
+  .watch-screen>iframe{height:auto;flex:none;aspect-ratio:16/9}
+  .watch-next{overflow-y:auto}
+}
