@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import AdSenseBanner from './components/AdSenseBanner.jsx';
-import { Search, Play, Plus, Check, X, ArrowUpRight, Sparkles, Film, Music2, Compass, Bookmark, Menu, ExternalLink, LoaderCircle } from 'lucide-react';
+import { Search, Play, Plus, Check, X, ArrowUpRight, Sparkles, Film, Music2, Compass, Bookmark, Menu, ExternalLink, LoaderCircle, Minus, Maximize2, SkipForward } from 'lucide-react';
 
 const categories = ['For you', 'Music', 'Gaming', 'Movies', 'Live', 'Podcasts', 'Learning'];
 const queries = { 'For you': 'trending music videos', Music: 'new music videos', Gaming: 'gaming highlights', Movies: 'movie trailers', Live: 'live music performances', Podcasts: 'video podcasts', Learning: 'creative learning videos' };
@@ -26,7 +26,7 @@ export default function App() {
   const [items,setItems]=useState(fallback), [query,setQuery]=useState(''), [active,setActive]=useState('For you');
   const [loading,setLoading]=useState(false), [error,setError]=useState(''), [selected,setSelected]=useState(null);
   const [saved,setSaved]=useState(readWatchlist);
-  const [mobileOpen,setMobileOpen]=useState(false), [apiReady,setApiReady]=useState(false);
+  const [mobileOpen,setMobileOpen]=useState(false), [apiReady,setApiReady]=useState(false), [playerMinimized,setPlayerMinimized]=useState(false);
   useEffect(()=>{try { window.localStorage.setItem('vyra-watchlist',JSON.stringify(saved)); } catch { /* Watchlist remains available for this session. */ }},[saved]);
   async function search(term=query, cat=active) {
     setLoading(true); setError('');
@@ -43,6 +43,8 @@ export default function App() {
   function toggleSave(video){setSaved(old=>old.some(v=>v.id===video.id)?old.filter(v=>v.id!==video.id):[video,...old]);}
   const hero=items[0]||fallback[0];
   const shown=useMemo(()=>items,[items]);
+  const recommendations=useMemo(()=>items.filter(v=>v.id!==selected?.id).slice(0,5),[items,selected]);
+  function playNext(video){setSelected(video);setPlayerMinimized(false);}
   return <div className="app-shell">
     <aside className={mobileOpen?'sidebar open':'sidebar'}>
       <a className="brand" href="#"><span className="brand-mark">V</span><span>VYRA<small>WATCH BEYOND</small></span></a>
@@ -63,6 +65,16 @@ export default function App() {
       {!loading&&shown.length===0&&!error&&<div className="empty">Nothing here yet. Try another search.</div>}
       <footer>VYRA <span>•</span> Watch Beyond. Feel Everything. <span className="footer-right">Discover responsibly · Videos hosted by YouTube</span></footer>
     </main>
-    {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="player-modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setSelected(null)}><X/></button><div className="player"><iframe src={'https://www.youtube-nocookie.com/embed/'+selected.id+'?autoplay=1&rel=0'} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/></div><div className="player-info"><div><h2>{selected.title}</h2><p>{selected.channel}</p></div><button className="save-wide" onClick={()=>toggleSave(selected)}>{saved.some(x=>x.id===selected.id)?<Check/>:<Plus/>} {saved.some(x=>x.id===selected.id)?'Saved':'Save to watchlist'}</button></div></div></div>}
+    {selected&&<section className={'watch-float '+(playerMinimized?'is-minimized':'')} aria-label="VYRA floating video player">
+      <div className="watch-float-top"><div className="watch-live-dot"/> <span>NOW PLAYING</span><b>{selected.channel}</b><div className="watch-actions"><button title={playerMinimized?'Expand player':'Minimize player'} onClick={()=>setPlayerMinimized(v=>!v)}>{playerMinimized?<Maximize2 size={15}/>:<Minus size={15}/>}</button><button title="Close player" onClick={()=>setSelected(null)}><X size={16}/></button></div></div>
+      {!playerMinimized&&<div className="watch-float-body">
+        <div className="watch-screen"><iframe src={'https://www.youtube-nocookie.com/embed/'+selected.id+'?autoplay=1&rel=0'} title={selected.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/><div className="watch-screen-meta"><div><h2>{selected.title}</h2><p>{selected.channel}</p></div><button className="watch-save" title="Save to watchlist" onClick={()=>toggleSave(selected)}>{saved.some(x=>x.id===selected.id)?<Check size={16}/>:<Plus size={16}/>}</button></div></div>
+        <aside className="watch-next"><div className="watch-next-heading"><div><small>KEEP THE MOMENT</small><h3>Up next <span>✦</span></h3></div><span>{recommendations.length} picks</span></div>
+          {recommendations.map((video,index)=><button className="watch-recommendation" key={video.id} onClick={()=>playNext(video)}><span className="watch-rec-thumb"><img src={video.thumbnail} alt=""/><i>{index+1}</i></span><span className="watch-rec-copy"><b>{video.title}</b><small>{video.channel}</small></span><Play size={13} className="watch-rec-play"/></button>)}
+          {recommendations.length===0&&<p className="watch-empty">More discoveries are on the way.</p>}
+          <button className="watch-next-search" onClick={()=>{setSelected(null);document.querySelector('.search input')?.focus();}}>Discover something else <ArrowUpRight size={13}/></button>
+        </aside>
+      </div>}
+    </section>}
   </div>;
 }
