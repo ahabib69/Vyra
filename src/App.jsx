@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import AdSenseBanner from './components/AdSenseBanner.jsx';
 import { Search, Play, Plus, Check, X, ArrowUpRight, Sparkles, Film, Music2, Compass, Bookmark, Menu, ExternalLink, LoaderCircle } from 'lucide-react';
 
 const categories = ['For you', 'Music', 'Gaming', 'Movies', 'Live', 'Podcasts', 'Learning'];
@@ -53,6 +54,7 @@ export default function App() {
     </aside>
     <main className="main">
       <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(!mobileOpen)}><Menu/></button><div className="crumb">Discover <span>/</span> <b>{active}</b></div><form className="search" onSubmit={e=>{e.preventDefault();search(query);}}><Search/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search videos, creators, moods..."/><kbd>ENTER</kbd></form><div className="avatar">V</div></header>
+      <AdSenseBanner />
       <section className="welcome"><div><div className="eyebrow"><span className="pulse"/> YOUR PERSONAL WATCH UNIVERSE</div><h1>Watch beyond.<br/><em>Feel everything.</em></h1><p>A universe of stories, sounds and moments. Find your next obsession.</p></div><div className="welcome-orb"><div className="orb-core">V</div></div></section>
       <section className="hero-card"><img src={hero.thumbnail||fallback[0].thumbnail} alt="Featured video"/><div className="hero-shade"/><div className="hero-content"><span className="feature-tag"><Sparkles size={13}/> FEATURED DISCOVERY</span><h2>{hero.title}</h2><p>{hero.channel}</p><button className="primary-btn" onClick={()=>setSelected(hero)}><Play size={17} fill="currentColor"/> Watch now</button></div></section>
       <div className="section-head"><div><div className="eyebrow">CURATED FOR YOUR MOMENT</div><h2>Explore the <em>unknown.</em></h2></div><span className="result-count">{shown.length} discoveries</span></div>
