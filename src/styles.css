@@ -4,20 +4,54 @@
 @media(max-width:1050px){.sidebar{width:218px}.main{margin-left:218px;padding:0 3.5%}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-float{width:calc(100vw - 245px)}.watch-float-body{grid-template-columns:minmax(0,1.35fr) minmax(190px,.8fr)}}
 @media(max-width:700px){.sidebar{transform:translateX(-105%);transition:transform .25s;width:260px;box-shadow:20px 0 50px #000b}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:0 17px}.topbar{height:68px;gap:11px}.mobile-menu{display:grid;place-items:center;background:none;border:0;color:#e6d7b9;padding:4px}.mobile-menu svg{width:19px}.crumb{display:none}.search{height:38px}.search kbd{display:none}.hero-intro{min-height:310px}.hero-intro h1{font-size:63px}.hero-art{width:45%;opacity:.65}.art-glass{width:145px}.art-ring{width:210px}.hero-caption{font-size:6px}.featured{height:235px;margin:26px 0 40px}.featured-copy{left:18px;bottom:20px;max-width:83%}.featured-copy h2{font-size:26px}.featured-index{display:none}.section-title h2,.rail-heading h2{font-size:27px}.video-grid{grid-template-columns:1fr;gap:13px}.video-meta h3{font-size:12px}.discovery-rail{margin-top:39px}.rail-track{grid-auto-columns:160px}.beyond-card{min-height:210px;padding:24px 20px;margin:48px 0 30px}.beyond-card h2{font-size:35px}.beyond-orb{width:75px;height:75px;font-size:29px}footer{flex-wrap:wrap;gap:8px}footer small{width:100%;margin:5px 0 0}.watch-float{width:calc(100vw - 20px);height:min(74vh,650px);min-width:280px;min-height:300px;max-height:calc(100vh - 20px);right:10px;bottom:10px;padding:9px}.watch-float-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:7px}.watch-screen>iframe{flex:none;height:auto;aspect-ratio:16/9;min-height:0}.watch-next{overflow-y:auto}.watch-rec-thumb{width:62px}.watch-float.is-minimized{width:calc(100vw - 32px);height:auto;min-height:0;min-width:0}.intro-actions{gap:12px}.quiet-button{font-size:9px}}
 
-/* Playful dancing music buddy */
-.dance-buddy{position:fixed;z-index:24;left:258px;bottom:24px;width:104px;height:116px;display:grid;place-items:end center;filter:drop-shadow(0 8px 18px #0008)}
-.buddy-figure{position:relative;width:78px;height:94px;animation:buddyBounce .48s ease-in-out infinite alternate;transform-origin:50% 90%}
-.buddy-body{position:absolute;left:14px;top:20px;width:51px;height:53px;border-radius:47% 48% 43% 45%;background:linear-gradient(145deg,#ffe2a8,#d99b65 72%);border:2px solid #754d3b;box-shadow:inset -6px -7px 0 #9b624b30,0 4px 0 #6d4638}
-.buddy-eye{position:absolute;top:19px;width:5px;height:7px;border-radius:50%;background:#38251f}.eye-left{left:14px}.eye-right{right:14px}
-.buddy-cheek{position:absolute;top:29px;width:9px;height:5px;border-radius:50%;background:#ef8d85aa}.cheek-left{left:6px}.cheek-right{right:6px}
-.buddy-mouth{position:absolute;left:22px;top:32px;width:8px;height:5px;border-bottom:2px solid #633c32;border-radius:0 0 9px 9px}
-.buddy-arm{position:absolute;top:34px;width:13px;height:31px;border-radius:12px;background:#e6b17d;border:2px solid #754d3b;transform-origin:50% 8%;z-index:-1}.arm-left{left:8px;animation:buddyLeft .42s ease-in-out infinite alternate}.arm-right{right:1px;animation:buddyRight .42s ease-in-out infinite alternate}
-.buddy-leg{position:absolute;top:68px;width:15px;height:21px;border-radius:7px;background:#8e6bd6;border:2px solid #47375f;transform-origin:50% 0}.leg-left{left:21px;animation:buddyLeft .48s ease-in-out infinite alternate}.leg-right{right:17px;animation:buddyRight .48s ease-in-out infinite alternate}
-.buddy-shine{position:absolute;right:-3px;top:8px;color:#f2cf7b;font-size:15px;animation:buddyTwinkle 1.2s ease-in-out infinite}
-.buddy-speech{position:absolute;top:0;left:4px;padding:4px 7px;border:1px solid #d6b66e66;border-radius:10px 10px 10px 2px;background:#211d24;color:#f1dba8;font-size:8px;letter-spacing:.5px;animation:buddyBubble 1.6s ease-in-out infinite}
-.buddy-controls{position:absolute;left:91px;bottom:20px;width:135px;padding:6px;border:1px solid #c6a15b66;border-radius:7px;background:#1d1a20f5;box-shadow:0 8px 28px #0009;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateX(-5px);pointer-events:none;transition:.2s}
-.dance-buddy:hover .buddy-controls,.dance-buddy:focus-within .buddy-controls{opacity:1;transform:translateX(0);pointer-events:auto}
-.buddy-controls button{display:flex;align-items:center;gap:7px;border:0;border-radius:4px;background:transparent;color:#eadfc9;text-align:left;padding:7px 6px;font-size:9px}.buddy-controls button:hover{background:#c6a15b20;color:#f5d58f}
-.buddy-1 .buddy-body{background:linear-gradient(145deg,#b9e8e5,#5b9f9d)}.buddy-1 .buddy-leg{background:#e78f9a}.buddy-2 .buddy-body{background:linear-gradient(145deg,#e7c2ff,#9a72c8)}.buddy-2 .buddy-leg{background:#5d80bd}.buddy-3 .buddy-body{background:linear-gradient(145deg,#ffe7a1,#e1a94e)}.buddy-3 .buddy-leg{background:#4e9b7d}.buddy-4 .buddy-body{background:linear-gradient(145deg,#c8dcff,#7895cf)}.buddy-4 .buddy-leg{background:#bd7eaa}
-@keyframes buddyBounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-9px) rotate(5deg)}}@keyframes buddyLeft{from{transform:rotate(32deg)}to{transform:rotate(-48deg)}}@keyframes buddyRight{from{transform:rotate(-35deg)}to{transform:rotate(48deg)}}@keyframes buddyTwinkle{50%{transform:rotate(35deg) scale(1.35);opacity:.55}}@keyframes buddyBubble{50%{transform:translateY(-3px)}}
-@media(max-width:700px){.dance-buddy{left:10px;bottom:18px;transform:scale(.88);transform-origin:bottom left}.buddy-controls{left:78px;bottom:18px}}
+/* BOOMER — compact, optional dancing mascot. Controls appear only on hover/focus. */
+.boomer{position:fixed;z-index:24;left:258px;bottom:17px;width:132px;height:166px;display:grid;place-items:end center;pointer-events:none;filter:drop-shadow(0 8px 15px #0008)}
+.boomer-halo{position:absolute;left:18px;bottom:7px;width:98px;height:22px;border-radius:50%;background:radial-gradient(ellipse,#55e8e055,transparent 70%);filter:blur(5px)}
+.boomer-character{position:relative;width:118px;height:151px;transform-origin:50% 92%;animation:boomer-groove .72s ease-in-out infinite alternate;pointer-events:none}
+.boomer-head{position:absolute;z-index:4;left:23px;top:9px;width:76px;height:70px;border-radius:47% 49% 45% 46%;background:radial-gradient(ellipse at 30% 25%,#a6fff0 0%,#37d7c7 26%,#159d9e 63%,#593bb7 100%);border:2px solid #153c52;box-shadow:inset -8px -8px 0 #30207855,0 3px 0 #142d48;overflow:visible}
+.boomer-head-fur{position:absolute;inset:-4px;border-radius:45% 50% 45% 45%;background:radial-gradient(circle at 10% 28%,#8fffee 0 3px,transparent 4px),radial-gradient(circle at 85% 24%,#b36cff 0 3px,transparent 4px),radial-gradient(circle at 92% 72%,#ff63b9 0 3px,transparent 4px),radial-gradient(circle at 8% 75%,#ffe36a 0 3px,transparent 4px);pointer-events:none}
+.boomer-tuft{position:absolute;z-index:2;top:-10px;width:16px;height:18px;border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#ffdc5c,#ff8b32);transform:rotate(20deg)}
+.boomer-tuft-one{left:23px}.boomer-tuft-two{left:38px;top:-13px;transform:rotate(55deg);background:linear-gradient(145deg,#ff7bc9,#8d5cff)}
+.boomer-headphones{position:absolute;z-index:5;inset:-10px -10px auto;height:49px;pointer-events:none}
+.boomer-band{position:absolute;left:10px;top:-1px;width:66px;height:37px;border:6px solid #25223c;border-bottom:0;border-radius:45px 45px 0 0;filter:drop-shadow(0 0 3px #63f5e5)}
+.boomer-earcup{position:absolute;top:19px;width:18px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ff9d39,#ed4a9e);border:3px solid #292442;box-shadow:0 0 0 2px #54f4e6,0 0 9px #5df9e7}
+.boomer-earcup b{position:absolute;inset:3px;border:2px solid #ffe66e;border-radius:50%;box-shadow:0 0 6px #ffe66e}
+.earcup-left{left:-8px}.earcup-right{right:-8px}
+.boomer-brows{position:absolute;z-index:6;left:16px;top:24px;width:43px;display:flex;justify-content:space-between}
+.boomer-brows i{width:15px;height:5px;border-radius:100%;background:#ffdf55;box-shadow:0 1px 0 #9c5d24;transform:rotate(-12deg)}
+.boomer-brows i+ i{transform:rotate(12deg)}
+.boomer-eyes{position:absolute;z-index:6;left:19px;top:31px;width:37px;display:flex;justify-content:space-between}
+.boomer-eyes i{width:9px;height:12px;border-radius:50%;background:#fff;border:1px solid #173b51;position:relative}
+.boomer-eyes i:after{content:"";position:absolute;width:4px;height:6px;left:3px;top:3px;border-radius:50%;background:#1a2542}
+.boomer-cheeks{position:absolute;z-index:6;left:9px;top:46px;width:57px;display:flex;justify-content:space-between}
+.boomer-cheeks i{width:11px;height:6px;border-radius:50%;background:#ff77a9;opacity:.8}
+.boomer-grin{position:absolute;z-index:7;left:26px;top:45px;width:25px;height:15px;border:2px solid #572d48;border-top:0;border-radius:0 0 18px 18px;background:#632b53;overflow:hidden}
+.boomer-grin i{position:absolute;left:3px;top:0;width:15px;height:5px;border-radius:0 0 8px 8px;background:#fff0dc}
+.boomer-torso{position:absolute;z-index:3;left:30px;top:71px;width:61px;height:53px;border-radius:43% 43% 35% 35%;background:linear-gradient(135deg,#36d9c8,#148b9b 60%,#6741b5);border:2px solid #173e55;box-shadow:inset -6px -6px 0 #41217a55}
+.boomer-eq{position:absolute;left:11px;top:13px;width:39px;height:15px;display:flex;align-items:end;justify-content:center;gap:3px}
+.boomer-eq i{width:4px;border-radius:3px;background:#ffe16a;box-shadow:0 0 5px #ffe16a;animation:boomer-eq .42s ease-in-out infinite alternate}
+.boomer-eq i:nth-child(1),.boomer-eq i:nth-child(5){height:6px}.boomer-eq i:nth-child(2),.boomer-eq i:nth-child(4){height:12px;animation-delay:.15s}.boomer-eq i:nth-child(3){height:15px;animation-delay:.3s}
+.boomer-disc{position:absolute;left:24px;top:31px;width:13px;height:13px;border:2px solid #ffe36d;border-radius:50%;background:#f18d46;box-shadow:0 0 9px #ffe36d;animation:boomer-pulse .8s ease-in-out infinite alternate}
+.boomer-vest{position:absolute;z-index:4;left:37px;top:74px;width:47px;height:46px;border-left:5px solid #ff8b31;border-right:5px solid #ff8b31;border-bottom:5px solid #ff8b31;border-radius:5px 5px 10px 10px;transform:rotate(-2deg);pointer-events:none}
+.boomer-vest:before{content:"";position:absolute;left:4px;top:-3px;width:26px;height:8px;border-top:4px solid #ff9a36;border-radius:50%}
+.boomer-vest span{position:absolute;right:1px;bottom:1px;color:#fff1b8;font:700 9px 'Space Grotesk';text-shadow:0 1px 3px #9e3d22}
+.boomer-arm{position:absolute;z-index:2;top:77px;width:17px;height:39px;border-radius:12px;background:linear-gradient(90deg,#23bdb4,#7049c2);border:2px solid #1c4154;transform-origin:50% 9%;pointer-events:none}
+.boomer-arm-left{left:21px;animation:boomer-arm-left .52s ease-in-out infinite alternate}
+.boomer-arm-right{right:11px;animation:boomer-arm-right .52s ease-in-out infinite alternate}
+.boomer-glove{position:absolute;z-index:5;top:106px;width:20px;height:17px;border-radius:45% 45% 40% 40%;background:radial-gradient(circle at 45% 35%,#fff,#ffdf59 58%,#f4a72f);border:1px solid #8d5b31;pointer-events:none}
+.glove-left{left:14px}.glove-right{right:4px}
+.boomer-pants{position:absolute;z-index:2;left:36px;top:116px;width:47px;height:26px;display:flex;gap:5px}
+.boomer-pants i{flex:1;border-radius:3px 3px 9px 9px;background:linear-gradient(90deg,#5838b6,#9368ed 50%,#4b2b9e);border-bottom:3px solid #f4c94f;transform-origin:50% 0}
+.boomer-pants i:first-child{transform:rotate(9deg);animation:boomer-step .45s ease-in-out infinite alternate}
+.boomer-pants i:last-child{transform:rotate(-9deg);animation:boomer-step .45s ease-in-out infinite alternate-reverse}
+.boomer-shoe{position:absolute;z-index:5;top:137px;width:29px;height:13px;border-radius:10px 9px 6px 7px;background:linear-gradient(150deg,#fff,#d9e9f1 68%,#ff8b31);border:2px solid #29354d;pointer-events:none}
+.shoe-left{left:22px;transform:rotate(9deg)}.shoe-right{right:13px;transform:rotate(-8deg)}
+.boomer-tail{position:absolute;z-index:1;left:91px;bottom:44px;width:23px;height:15px;border-radius:50%;border:5px solid #b34bd5;border-left-color:transparent;transform:rotate(25deg);animation:boomer-tail .55s ease-in-out infinite alternate}
+.boomer-tools{position:absolute;left:112px;bottom:19px;width:128px;padding:5px;border:1px solid #4edfd477;border-radius:7px;background:#151c24f5;box-shadow:0 8px 25px #0009;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateX(-5px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:8}
+.boomer-tools button{display:flex;align-items:center;gap:7px;border:0;border-radius:4px;background:transparent;color:#e6f6ee;text-align:left;padding:7px 6px;font-size:9px;cursor:pointer}
+.boomer-tools button:hover{background:#42dccc20;color:#8fffee}
+.boomer:hover .boomer-tools,.boomer:focus-within .boomer-tools{opacity:1;transform:translateX(0);pointer-events:auto}
+.boomer-1 .boomer-head,.boomer-1 .boomer-torso{filter:hue-rotate(35deg)}.boomer-2 .boomer-head,.boomer-2 .boomer-torso{filter:hue-rotate(85deg)}.boomer-3 .boomer-head,.boomer-3 .boomer-torso{filter:hue-rotate(150deg)}.boomer-4 .boomer-head,.boomer-4 .boomer-torso{filter:hue-rotate(215deg)}
+@keyframes boomer-groove{from{transform:translateY(1px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}@keyframes boomer-arm-left{from{transform:rotate(36deg)}to{transform:rotate(-43deg)}}@keyframes boomer-arm-right{from{transform:rotate(-42deg)}to{transform:rotate(40deg)}}@keyframes boomer-step{from{transform:rotate(12deg) translateY(0)}to{transform:rotate(-12deg) translateY(-3px)}}@keyframes boomer-tail{to{transform:rotate(-20deg) scale(1.12)}}@keyframes boomer-eq{to{height:4px}}@keyframes boomer-pulse{to{transform:scale(1.35);box-shadow:0 0 14px #ffe36d}}
+@media(prefers-reduced-motion:reduce){.boomer-character,.boomer-tail,.boomer-eq i,.boomer-disc,.boomer-pants i,.boomer-arm{animation:none!important}}
+@media(max-width:700px){.boomer{left:7px;bottom:9px;transform:scale(.82);transform-origin:bottom left}.boomer-tools{left:95px;bottom:16px}}
