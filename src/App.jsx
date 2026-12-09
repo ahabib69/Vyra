@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, Play, Plus, Check, X, ArrowUpRight, Sparkles, Film, Music2, Compass, Bookmark, Menu, ExternalLink, LoaderCircle } from 'lucide-react';
 
 const categories = ['For you', 'Music', 'Gaming', 'Movies', 'Live', 'Podcasts', 'Learning'];
