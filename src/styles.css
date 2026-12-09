@@ -31,14 +31,14 @@
 }
 
 /* VYRA floating watch dock — keeps discovery visible while watching */
-.watch-float{position:fixed;right:24px;bottom:22px;z-index:20;width:min(790px,calc(100vw - 290px));padding:10px;border:1px solid rgba(190,169,255,.25);border-radius:18px;background:linear-gradient(145deg,rgba(27,24,44,.97),rgba(12,13,23,.98));box-shadow:0 24px 90px #000b,0 0 38px #9878ff20;backdrop-filter:blur(22px);animation:watchDockIn .28s cubic-bezier(.2,.8,.2,1)}
+.watch-float{position:fixed;right:24px;bottom:22px;z-index:20;width:min(1080px,calc(100vw - 290px));padding:10px;border:1px solid rgba(190,169,255,.25);border-radius:18px;background:linear-gradient(145deg,rgba(27,24,44,.97),rgba(12,13,23,.98));box-shadow:0 24px 90px #000b,0 0 38px #9878ff20;backdrop-filter:blur(22px);animation:watchDockIn .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes watchDockIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .watch-float-top{height:27px;display:flex;align-items:center;gap:8px;padding:0 4px 9px;color:#bdb2db;font-size:8px;font-weight:700;letter-spacing:1.5px}
 .watch-live-dot{width:6px;height:6px;border-radius:50%;background:#b99aff;box-shadow:0 0 10px #b99aff}
 .watch-float-top>b{margin-left:5px;color:#77728e;font-weight:500;letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .watch-actions{display:flex;gap:5px;margin-left:auto}
 .watch-actions button{width:25px;height:23px;display:grid;place-items:center;border:1px solid #ffffff16;border-radius:7px;background:#ffffff09;color:#d7ccf7}
-.watch-float-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.9fr);gap:12px}
+.watch-float-body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:12px}
 .watch-screen{min-width:0}
 .watch-screen>iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:11px;background:#000}
 .watch-screen-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 2px}
@@ -65,5 +65,5 @@
 .watch-empty{font-size:10px;color:#888;margin:15px 2px}
 .watch-float.is-minimized{width:min(330px,calc(100vw - 32px));padding:10px 12px}
 .watch-float.is-minimized .watch-float-top{padding-bottom:0;height:23px}
-@media(max-width:900px){.watch-float{width:min(690px,calc(100vw - 250px));right:14px;bottom:14px}.watch-float-body{grid-template-columns:minmax(0,1.1fr) minmax(185px,.9fr)}.watch-rec-thumb{width:60px}}
+@media(max-width:900px){.watch-float{width:min(920px,calc(100vw - 250px));right:14px;bottom:14px}.watch-float-body{grid-template-columns:minmax(0,1.35fr) minmax(230px,.85fr)}.watch-rec-thumb{width:60px}}
 @media(max-width:700px){.watch-float{width:calc(100vw - 20px);right:10px;bottom:10px;padding:9px;border-radius:15px}.watch-float-body{grid-template-columns:1fr;gap:7px}.watch-next{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:0}.watch-next-heading{grid-column:1/-1;margin:0 0 2px}.watch-recommendation{margin:0;padding:5px;gap:6px}.watch-rec-thumb{width:62px}.watch-rec-copy b{font-size:8px}.watch-next-search{grid-column:1/-1;margin:0}.watch-screen-meta h2{font-size:10px}}
