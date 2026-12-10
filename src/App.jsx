@@ -36,7 +36,7 @@ async function search(term=query,cat=active,options={}){
  const prefs=Array.isArray(options.prefs)?options.prefs:feedPrefs;const prompt=typeof options.prompt==='string'?options.prompt:feedPrompt;
  const categoryTerm=cat==='For you'?'':(queries[cat]||'');const preferenceTerm=[prompt,...prefs].filter(Boolean).join(' ');
  const raw=term.trim()||[categoryTerm,preferenceTerm,'videos'].filter(Boolean).join(' ')||'trending videos';
- const q=raw.replace(/\\s+/g,' ').trim().slice(0,500)||'trending videos';
+ const q=raw.replace(/\s+/g,' ').trim().slice(0,500)||'trending videos';
  const safeCategory=categories.includes(cat)?cat:'For you';
  const cacheKey='vyra-search:'+region+':'+language+':'+safeCategory+':'+q.toLowerCase();
  const cached=readCachedSearch(cacheKey);
