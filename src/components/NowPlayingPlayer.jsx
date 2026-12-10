@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {X,Minus,Maximize2,Minimize2,Play,Pause,Plus,Check,Move,ChevronDown} from 'lucide-react';
+import {X,Minus,Maximize2,Minimize2,Play,Pause,Plus,Check,Move,ChevronDown,PictureInPicture} from 'lucide-react';
 
 /* Decode YouTube's HTML-encoded titles before displaying them. */
 function decodeTitle(value=''){
@@ -113,7 +113,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
       <span className="wfp-grip"><Move size={13}/></span><span className="wfp-live-dot"/><span className="wfp-label">NOW PLAYING</span><span className="wfp-title" title={title}>{title}</span><span className="wfp-channel">{video.channel||'YouTube'}</span>
       <div className="wfp-presets" onPointerDown={e=>e.stopPropagation()}>{Object.entries(SIZES).map(([name,s])=><button key={name} className={size.width===s.width?'active':''} onClick={()=>applySize(s.width,s.height)}>{name}</button>)}</div>
       <div className="wfp-actions" onPointerDown={e=>e.stopPropagation()}>
-        <button aria-label="Toggle fullscreen" title="Fullscreen (F)" onClick={toggleFullscreen}>{fullscreen||fallbackFullscreen?<Minimize2/>:<Maximize2/>}</button>
+        <button aria-label="Picture in Picture unavailable for embedded YouTube" title="YouTube embed does not expose a PiP video element" disabled><PictureInPicture/></button><button aria-label="Toggle fullscreen" title="Fullscreen (F)" onClick={toggleFullscreen}>{fullscreen||fallbackFullscreen?<Minimize2/>:<Maximize2/>}</button>
         <button aria-label="Minimize player" title="Minimize (M)" onClick={()=>setMinimized(v=>!v)}><Minus/></button>
         <button aria-label="Close player" title="Close" onClick={onClose}><X/></button>
       </div>
