@@ -255,3 +255,5 @@ html.vyra-audio-only .wfp-main:before{content:'♫';display:grid;place-items:cen
 .watch-float-v2.is-minimized .wfp-header{display:none}
 .watch-float-v2.is-minimized .wfp-mini{height:100%;min-height:54px}
 .wfp-actions button:disabled{opacity:.35;cursor:not-allowed}
+
+.video-meta h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis}
