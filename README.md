@@ -1,14 +1,45 @@
-# VYRA
+# VYRA — Watch Beyond. Feel Everything.
 
-Watch Beyond. Feel Everything.
+VYRA is a React 18 + Vite 5 music-video discovery app. It uses the YouTube Data API through a Vercel serverless route; the API key is never shipped to the browser.
 
-VYRA is a responsive video discovery and watchlist experience. YouTube Data API requests are proxied through a Vercel serverless function; keep `YOUTUBE_API_KEY` in Vercel environment variables and never commit secrets.
+## Local development (Windows PowerShell)
 
-## Setup
+```powershell
+git clone https://github.com/ahabib69/Vyra.git
+cd Vyra
+npm install
+Copy-Item .env.example .env
+# Edit .env and set YOUTUBE_API_KEY
+npm run dev
+```
 
-1. `npm install`
-2. Copy `.env.example` to `.env.local` for local serverless development, or configure `YOUTUBE_API_KEY` in your deployment environment.
-3. `npm run dev` for the Vite frontend. For the API route locally, use `vercel dev`.
-4. `npm run build`
+Open the Vite URL printed in the terminal (normally http://localhost:5173).
 
-Only embed videos that are available for embedding and respect each creator's rights and YouTube's terms.
+## Environment variables
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `YOUTUBE_API_KEY` | Local `.env` and Vercel server environment | YouTube Data API v3 search. Server-only; do not prefix with VITE_. |
+| `VITE_SUPABASE_URL` | Local `.env` and Vercel environment | Optional Supabase Realtime Vibe Rooms project URL. |
+| `VITE_SUPABASE_ANON_KEY` | Local `.env` and Vercel environment | Optional Supabase public anon key. Never use a service-role key in the browser. |
+
+For Vibe Rooms, create a Supabase project, enable Realtime, add the two `VITE_SUPABASE_*` variables, then redeploy. Rooms use ephemeral Realtime broadcasts; they do not store chat or room history.
+
+## Production
+
+```powershell
+npm run build
+npm run preview
+```
+
+Vercel deploys the Vite app and the `api/search.js` serverless function. Add `YOUTUBE_API_KEY` in Project Settings → Environment Variables for Production, Preview, and Development, then redeploy.
+
+## Current feature notes
+
+- Local watchlist, watch history, custom playlists and queue use this browser's localStorage.
+- The embedded YouTube player is controlled through the official IFrame Player API.
+- Audio-only mode hides the video surface; YouTube still streams audio/video in the embedded player.
+- Lyrics are intentionally not fabricated when no verified lyrics source is connected.
+- The YouTube embed does not expose its cross-origin video element, so native Picture-in-Picture cannot be guaranteed.
+- Beat pulse is a visual animation, not microphone or decoded audio analysis.
+- The weekly recap reports local history counts; accurate listening minutes require playback-duration analytics.
