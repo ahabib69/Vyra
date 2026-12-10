@@ -12,7 +12,7 @@ function getClient(){
 }
 function makeCode(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 export default function VibeRoom({video,onClose}){
-  const client=useMemo(getClient,[]),[code,setCode]=useState(()=>new URLSearchParams(location.search).get('room')?.toUpperCase()||''),[joined,setJoined]=useState(false),[draft,setDraft]=useState(''),[status,setStatus]=useState('Create a room or enter a friend's code.'),[reactions,setReactions]=useState([]),channelRef=useRef(null),ignoreRemote=useRef(false);
+  const client=useMemo(getClient,[]),[code,setCode]=useState(()=>new URLSearchParams(location.search).get('room')?.toUpperCase()||''),[joined,setJoined]=useState(false),[draft,setDraft]=useState(''),[status,setStatus]=useState("Create a room or enter a friend's code."),[reactions,setReactions]=useState([]),channelRef=useRef(null),ignoreRemote=useRef(false);
   const shareUrl=code?location.origin+location.pathname+'?room='+encodeURIComponent(code):'';
   useEffect(()=>{
     if(!joined||!client||!code)return;
