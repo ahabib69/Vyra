@@ -180,3 +180,10 @@
  .watch-float-v2.is-fullscreen .wfp-body,.watch-float-v2.fullscreen-fallback .wfp-body{display:flex;flex-direction:column;gap:10px;padding:10px;overflow:hidden}.watch-float-v2.is-fullscreen .wfp-main,.watch-float-v2.fullscreen-fallback .wfp-main{flex:1;min-height:0}.watch-float-v2.is-fullscreen .wfp-video,.watch-float-v2.fullscreen-fallback .wfp-video{width:100%;aspect-ratio:16/9;flex:1;min-height:0}.watch-float-v2.is-fullscreen .wfp-next,.watch-float-v2.fullscreen-fallback .wfp-next{display:none}.watch-float-v2.is-fullscreen .wfp-next.mobile-open,.watch-float-v2.fullscreen-fallback .wfp-next.mobile-open{display:block}.watch-float-v2.is-fullscreen .wfp-mobile-next,.watch-float-v2.fullscreen-fallback .wfp-mobile-next{display:flex}
 }
 @media(prefers-reduced-motion:reduce){.watch-float-v2{animation:none;transition:none}}
+
+/* Ensure the YouTube API's replacement iframe fills its responsive 16:9 host. */
+.wfp-video>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:700px){
+ .watch-float-v2{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;width:auto}
+ .watch-float-v2.is-positioned{left:auto;right:auto;top:auto;bottom:auto;width:min(var(--wfp-width),calc(100vw - 16px))!important;height:min(72dvh,680px)!important}
+}
