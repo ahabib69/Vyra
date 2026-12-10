@@ -30,7 +30,7 @@ function loadYouTubeAPI(){
 export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSave,isSaved=false}){
   const rootRef=useRef(null),mountRef=useRef(null),playerRef=useRef(null),resizeRef=useRef(null),dragRef=useRef(null),swipeRef=useRef(null),videoIdRef=useRef(video?.id);
   const [size,setSize]=useState(()=>{try{return JSON.parse(localStorage.getItem('vyra-player-size'))||SIZES.medium}catch{return SIZES.medium}});
-  const [position,setPosition]=useState(null),[minimized,setMinimized]=useState(false),[fullscreen,setFullscreen]=useState(false),[fallbackFullscreen,setFallbackFullscreen]=useState(false),[playing,setPlaying]=useState(true),[nextOpen,setNextOpen]=useState(false);
+  const [position,setPosition]=useState(null),[minimized,setMinimized]=useState(false),[fullscreen,setFullscreen]=useState(false),[fallbackFullscreen,setFallbackFullscreen]=useState(false),[playing,setPlaying]=useState(true),[nextOpen,setNextOpen]=useState(false),[playerError,setPlayerError]=useState('');
   const title=decodeTitle(video?.title||'Untitled video');
 
   /* Create one IFrame API player; changing videos loads into the same player instance. */
@@ -40,6 +40,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
       if(!alive||!YT||!mountRef.current)return;
       playerRef.current=new YT.Player(mountRef.current,{videoId:video.id, playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},events:{
         onReady:()=>{if(alive){setPlaying(true);try{playerRef.current?.loadVideoById(videoIdRef.current)}catch{}}},
+        onError:e=>{const messages={2:'This video has an invalid ID.',5:'This video cannot be played in the HTML5 player.',100:'This video is unavailable or private.',101:'The creator does not allow embedded playback.',150:'The creator does not allow embedded playback.'};setPlayerError(messages[e.data]||'This video could not be loaded.')},
         onStateChange:e=>{const state=e.data===YT.PlayerState.PLAYING?'play':e.data===YT.PlayerState.PAUSED?'pause':e.data===YT.PlayerState.ENDED?'ended':'buffering';if(state==='play')setPlaying(true);if(state==='pause'||state==='ended')setPlaying(false);if(state==='ended'){window.dispatchEvent(new CustomEvent('vyra:song-ended'));window.dispatchEvent(new CustomEvent('vyra:queue-ended'))}try{window.dispatchEvent(new CustomEvent('vyra:player-state',{detail:{action:state,currentTime:playerRef.current?.getCurrentTime?.()||0,source:'local'}}))}catch{}}
       }});
     }).catch(()=>{});
@@ -47,7 +48,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
   },[]);
   useEffect(()=>{
     if(!video?.id||videoIdRef.current===video.id)return;
-    videoIdRef.current=video.id;
+    videoIdRef.current=video.id;setPlayerError('');
     try{playerRef.current?.loadVideoById(video.id);setPlaying(true)}catch{}
   },[video?.id]);
   useEffect(()=>{const timer=window.setInterval(()=>{const p=playerRef.current;if(!p)return;try{const state=p.getPlayerState();if(state===1)window.dispatchEvent(new CustomEvent('vyra:player-state',{detail:{action:'play',currentTime:p.getCurrentTime(),source:'local'}}))}catch{}},3000);return()=>window.clearInterval(timer)},[]);
@@ -123,7 +124,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
     {minimized&&<div className="wfp-mini" onClick={()=>setMinimized(false)}><img src={video.thumbnail||'https://i.ytimg.com/vi/'+video.id+'/mqdefault.jpg'} alt=""/><span className="wfp-mini-copy"><b>{title}</b><small>{video.channel||'YouTube'}</small></span><button aria-label={playing?'Pause':'Play'} onClick={e=>{e.stopPropagation();togglePlayback()}}>{playing?<Pause/>:<Play/>}</button><button aria-label="Close player" onClick={e=>{e.stopPropagation();onClose()}}><X/></button></div>}
     <div className="wfp-body" style={minimized?{display:'none'}:undefined}>
       {/* Video remains in a fixed 16:9 frame while the surrounding player changes size. */}
-      <div className="wfp-main"><div className="wfp-video"><div ref={mountRef} className="wfp-youtube-mount"/></div><div className="wfp-meta"><div className="wfp-now-title" title={title}>{title}</div><div className="wfp-now-channel">{video.channel||'YouTube'}</div><button className="wfp-save" onClick={onSave}>{isSaved?<Check/>:<Plus/>}</button></div></div>
+      <div className="wfp-main"><div className="wfp-video"><div ref={mountRef} className="wfp-youtube-mount"/>{playerError&&<div className="wfp-player-error" role="alert">{playerError}</div>}</div><div className="wfp-meta"><div className="wfp-now-title" title={title}>{title}</div><div className="wfp-now-channel">{video.channel||'YouTube'}</div><button className="wfp-save" onClick={onSave}>{isSaved?<Check/>:<Plus/>}</button></div></div>
       {/* Recommendations remain in a bounded, independently scrollable panel. */}
       <aside className={'wfp-next'+(fullscreen?' fullscreen-open':'')+(nextOpen?' mobile-open':'')}><div className="wfp-next-head"><div><small>KEEP THE MOMENT</small><h3>Up next <span>✦</span></h3></div><span>{next.length} picks</span><button className="wfp-next-close" onClick={()=>setNextOpen(false)}><ChevronDown/></button></div>{next.slice(0,5).map((v,i)=><button className="wfp-next-item" key={v.id} onClick={()=>onPlayNext(v)}><img src={v.thumbnail||'https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg'} alt=""/><span><b>{decodeTitle(v.title)}</b><small>{v.channel||'YouTube'}</small></span><Play size={14}/></button>)}</aside>
       <button className="wfp-mobile-next" onClick={()=>setNextOpen(v=>!v)}>{nextOpen?'Hide':'Up next'} · {next.length} <ChevronDown size={15}/></button>
