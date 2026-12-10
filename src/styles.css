@@ -243,3 +243,9 @@ html.vyra-audio-only .wfp-video{display:none!important}
 html.vyra-audio-only .wfp-main{justify-content:center;min-height:100px;padding:22px;border:1px solid #c6a15b44;border-radius:9px;background:radial-gradient(circle at 50% 0%,#c6a15b24,transparent 65%),#111016}
 html.vyra-audio-only .wfp-main:before{content:'♫';display:grid;place-items:center;width:80px;height:80px;margin:0 auto 10px;border:1px solid #c6a15b77;border-radius:50%;color:#c6a15b;font:42px 'Instrument Serif';box-shadow:0 0 35px #c6a15b22}
 @media(max-width:700px){.studio-backdrop{align-items:end;padding:0}.studio-panel{width:100%;max-height:92dvh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}.studio-panel>header{padding:15px}.studio-content{padding:12px 15px}.studio-queue-item>button{padding:0 6px}.studio-footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.studio-chip{width:44px;justify-content:center;padding:0}.studio-chip span{display:none}}
+
+/* Ambient Mode uses a blurred live thumbnail backdrop; color extraction is not claimed. */
+.vyra-app:before{content:'';position:fixed;z-index:0;inset:-12%;pointer-events:none;background-image:var(--ambient-image);background-position:center;background-size:cover;filter:blur(95px) saturate(1.25);opacity:.105;transform:scale(1.08);transition:opacity .4s}
+.vyra-app>*{position:relative;z-index:1}.vyra-app>.grain{z-index:30}
+.wfp-live-dot{animation:wfp-beat 1.25s ease-in-out infinite alternate}
+@keyframes wfp-beat{from{box-shadow:0 0 5px #d9b76d;transform:scale(.85)}to{box-shadow:0 0 16px #d9b76d,0 0 25px #c6a15b66;transform:scale(1.15)}}
