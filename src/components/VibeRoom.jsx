@@ -22,10 +22,10 @@ export default function VibeRoom({video,onClose}){
       window.dispatchEvent(new CustomEvent('vyra:room-command',{detail:payload}));
       if(payload.videoId)window.dispatchEvent(new CustomEvent('vyra:room-video',{detail:payload}));
       setStatus('Synced with your room · '+new Date().toLocaleTimeString());
-    }).on('broadcast',{event:'reaction'},({payload})=>{
+    }).on('broadcast',{event:'request-sync'},()=>{window.dispatchEvent(new CustomEvent('vyra:request-player-state'))}).on('broadcast',{event:'reaction'},({payload})=>{
       const item={id:Date.now()+Math.random(),emoji:payload?.emoji||'✨'};
       setReactions(v=>[...v,item].slice(-8));setTimeout(()=>setReactions(v=>v.filter(x=>x.id!==item.id)),2600);
-    }).subscribe(state=>setStatus(state==='SUBSCRIBED'?'Connected · share the room link':'Connecting to Vibe Room…'));
+    }).subscribe(state=>{setStatus(state==='SUBSCRIBED'?'Connected · share the room link':'Connecting to Vibe Room…');if(state==='SUBSCRIBED')channel.send({type:'broadcast',event:'request-sync',payload:{at:Date.now()}})});
     channelRef.current=channel;
     const onLocal=e=>{
       if(e.detail?.source==='remote')return;
