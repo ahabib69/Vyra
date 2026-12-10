@@ -50,6 +50,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
     videoIdRef.current=video.id;
     try{playerRef.current?.loadVideoById(video.id);setPlaying(true)}catch{}
   },[video?.id]);
+  useEffect(()=>{const timer=window.setInterval(()=>{const p=playerRef.current;if(!p)return;try{const state=p.getPlayerState();if(state===1)window.dispatchEvent(new CustomEvent('vyra:player-state',{detail:{action:'play',currentTime:p.getCurrentTime(),source:'local'}}))}catch{}},3000);return()=>window.clearInterval(timer)},[]);
   const togglePlayback=useCallback(()=>{const p=playerRef.current;if(!p)return;try{if(p.getPlayerState()===1){p.pauseVideo();setPlaying(false)}else{p.playVideo();setPlaying(true)}}catch{}},[]);
   /* Accept room sync and lock-screen playback commands without recreating the iframe. */
   useEffect(()=>{const command=e=>{const p=playerRef.current,d=e.detail||{};try{if(d.action==='play')p?.playVideo();if(d.action==='pause')p?.pauseVideo();if(d.action==='seek'&&Number.isFinite(d.currentTime))p?.seekTo(d.currentTime,true)}catch{}};window.addEventListener('vyra:room-command',command);window.addEventListener('vyra:player-command',command);return()=>{window.removeEventListener('vyra:room-command',command);window.removeEventListener('vyra:player-command',command)}},[]);
