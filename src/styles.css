@@ -246,7 +246,7 @@ html.vyra-audio-only .wfp-main:before{content:'♫';display:grid;place-items:cen
 
 /* Ambient Mode uses a blurred live thumbnail backdrop; color extraction is not claimed. */
 .vyra-app:before{content:'';position:fixed;z-index:0;inset:-12%;pointer-events:none;background-image:var(--ambient-image);background-position:center;background-size:cover;filter:blur(95px) saturate(1.25);opacity:.105;transform:scale(1.08);transition:opacity .4s}
-.vyra-app>*{position:relative;z-index:1}.vyra-app>.grain{z-index:30}
+.vyra-app>.main{position:relative;z-index:1}.vyra-app>.grain{position:fixed;inset:0;z-index:30}
 .wfp-live-dot{animation:wfp-beat 1.25s ease-in-out infinite alternate}
 @keyframes wfp-beat{from{box-shadow:0 0 5px #d9b76d;transform:scale(.85)}to{box-shadow:0 0 16px #d9b76d,0 0 25px #c6a15b66;transform:scale(1.15)}}
 
@@ -257,3 +257,10 @@ html.vyra-audio-only .wfp-main:before{content:'♫';display:grid;place-items:cen
 .wfp-actions button:disabled{opacity:.35;cursor:not-allowed}
 
 .video-meta h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis}
+
+
+/* Keep search results unmistakable and bring them into view after a search. */
+.search-results-heading{scroll-margin-top:24px;padding:18px 18px 16px;margin:0 0 20px;border:1px solid #c6a15b55;border-radius:10px;background:linear-gradient(110deg,#c6a15b16,#6e58ff0d 60%,#ffffff03);box-shadow:0 12px 42px #0005;}
+.search-results-heading .eyebrow{color:#e2c17d}
+.search-results-heading h2{overflow-wrap:anywhere}
+@media(max-width:700px){.search-results-heading{scroll-margin-top:12px;padding:14px 13px;margin-bottom:16px}.search-results-heading h2{font-size:25px}}
