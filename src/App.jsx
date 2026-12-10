@@ -14,7 +14,7 @@ useEffect(()=>{localStorage.setItem('vyra-watchlist',JSON.stringify(saved))},[sa
 
 useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),2300);return()=>clearTimeout(t)},[toast]);
 async function search(term=query,cat=active){req.current?.abort();const c=new AbortController();req.current=c;setLoading(true);setError('');try{const r=await fetch('/api/search?'+new URLSearchParams({q:term.trim()||queries[cat]||'trending videos'}),{signal:c.signal}),d=await r.json();if(!r.ok)throw Error(d.error||'Search unavailable');setItems(Array.isArray(d.videos)?d.videos:[])}catch(e){if(e.name!=='AbortError'){setError(e.message);if(!term.trim())setItems(fallback)}}finally{if(req.current===c)setLoading(false)}}
-function play(v){setSelected(v);setMinimized(false);setShowSpotlight(false);setHistory(h=>[v,...h.filter(x=>x.id!==v.id)].slice(0,18))}
+function play(v){setSelected(v);setShowSpotlight(false);setHistory(h=>[v,...h.filter(x=>x.id!==v.id)].slice(0,18))}
 function save(v){const exists=saved.some(x=>x.id===v.id);setSaved(s=>exists?s.filter(x=>x.id!==v.id):[v,...s]);setToast(exists?'Removed from watchlist':'Saved to watchlist')}
 function surprise(){const p=items.length?items:fallback;play(p[Math.floor(Math.random()*p.length)]);setToast('A little mystery, just for you ✦')}function shuffleDancer(){setDancer(v=>(v+1)%5)}
 const hero=items[0]||fallback[0],next=useMemo(()=>items.filter(v=>v.id!==selected?.id).slice(0,5),[items,selected]),rails=[{title:'Trending tonight',label:'THE INTERNET IS WATCHING',list:items.slice(0,8)},{title:'Hidden masterpieces',label:'LESSER-KNOWN, DEEPLY LOVED',list:items.slice(3,11)},{title:'Recently discovered',label:'YOUR RECENT RABBIT HOLES',list:history.slice(0,8)}].filter(x=>x.list.length);
