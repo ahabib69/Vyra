@@ -251,3 +251,7 @@ html.vyra-audio-only .wfp-main:before{content:'♫';display:grid;place-items:cen
 @keyframes wfp-beat{from{box-shadow:0 0 5px #d9b76d;transform:scale(.85)}to{box-shadow:0 0 16px #d9b76d,0 0 25px #c6a15b66;transform:scale(1.15)}}
 
 .wfp-player-error{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:22px;background:#090a12;color:#e9c98e;text-align:center;font-size:12px;line-height:1.6}
+
+.watch-float-v2.is-minimized .wfp-header{display:none}
+.watch-float-v2.is-minimized .wfp-mini{height:100%;min-height:54px}
+.wfp-actions button:disabled{opacity:.35;cursor:not-allowed}
