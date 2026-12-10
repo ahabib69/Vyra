@@ -29,7 +29,7 @@ export default function VibeRoom({video,onClose}){
     channelRef.current=channel;
     const onLocal=e=>{
       if(e.detail?.source==='remote')return;
-      channel.send({type:'broadcast',event:'sync',payload:{...e.detail,videoId:video?.id,at:Date.now()}});
+      channel.send({type:'broadcast',event:'sync',payload:{...e.detail,videoId:video?.id,title:video?.title,channel:video?.channel,thumbnail:video?.thumbnail,at:Date.now()}});
     };
     window.addEventListener('vyra:player-state',onLocal);
     return()=>{window.removeEventListener('vyra:player-state',onLocal);client.removeChannel(channel);channelRef.current=null};
