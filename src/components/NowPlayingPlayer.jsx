@@ -101,7 +101,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
   },[fullscreen,fallbackFullscreen,minimized,toggleFullscreen,exitFullscreen]);
   const swipeStart=e=>{swipeRef.current={x:e.clientX,y:e.clientY}};
   const swipeEnd=e=>{if(!swipeRef.current)return;const dy=e.clientY-swipeRef.current.y,dx=Math.abs(e.clientX-swipeRef.current.x);if(dy>65&&dx<70)setMinimized(true);swipeRef.current=null};
-  const style=fullscreen||fallbackFullscreen?undefined:{width:size.width,height:minimized?72:size.height,'--wfp-width':size.width+'px',...(position?{left:position.left,top:position.top,right:'auto',bottom:'auto'}:{})};
+  const style=fullscreen||fallbackFullscreen?undefined:{width:size.width,height:minimized?72:size.height,'--wfp-width':size.width+'px',...(position?{'--wfp-left':position.left+'px','--wfp-top':position.top+'px',left:position.left,top:position.top,right:'auto',bottom:'auto'}:{})};
 
   return <section ref={rootRef} className={'watch-float-v2'+(minimized?' is-minimized':'')+(position?' is-positioned':'')+((fullscreen||fallbackFullscreen)?' is-fullscreen':'')+(fallbackFullscreen?' fullscreen-fallback':'')} style={style} aria-label="Now Playing">
     {/* Header: draggable surface, swipe-down minimize, preset sizes and window controls. */}
