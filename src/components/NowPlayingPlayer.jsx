@@ -35,11 +35,11 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
 
   /* Create one IFrame API player; changing videos loads into the same player instance. */
   useEffect(()=>{
-    let alive=true;
+    let alive=true;const initialVideoId=video.id;
     loadYouTubeAPI().then(YT=>{
       if(!alive||!YT||!mountRef.current)return;
       playerRef.current=new YT.Player(mountRef.current,{videoId:video.id, playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},events:{
-        onReady:()=>{if(alive){setPlaying(true);try{playerRef.current?.loadVideoById(videoIdRef.current)}catch{}}},
+        onReady:()=>{if(alive){setPlaying(true);if(videoIdRef.current!==initialVideoId){try{playerRef.current?.loadVideoById(videoIdRef.current)}catch{}}}},
         onError:e=>{const messages={2:'This video has an invalid ID.',5:'This video cannot be played in the HTML5 player.',100:'This video is unavailable or private.',101:'The creator does not allow embedded playback.',150:'The creator does not allow embedded playback.'};setPlayerError(messages[e.data]||'This video could not be loaded.')},
         onStateChange:e=>{const state=e.data===YT.PlayerState.PLAYING?'play':e.data===YT.PlayerState.PAUSED?'pause':e.data===YT.PlayerState.ENDED?'ended':'buffering';if(state==='play')setPlaying(true);if(state==='pause'||state==='ended')setPlaying(false);if(state==='ended'){window.dispatchEvent(new CustomEvent('vyra:song-ended'));window.dispatchEvent(new CustomEvent('vyra:queue-ended'))}try{window.dispatchEvent(new CustomEvent('vyra:player-state',{detail:{action:state,currentTime:playerRef.current?.getCurrentTime?.()||0,source:'local'}}))}catch{}}
       }});
