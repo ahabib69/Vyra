@@ -43,3 +43,11 @@ Vercel deploys the Vite app and the `api/search.js` serverless function. Add `YO
 - The YouTube embed does not expose its cross-origin video element, so native Picture-in-Picture cannot be guaranteed.
 - Beat pulse is a visual animation, not microphone or decoded audio analysis.
 - The weekly recap reports local history counts; accurate listening minutes require playback-duration analytics.
+
+
+## Search quota resilience
+
+- Search responses are cached at the Vercel edge and in each visitor's browser to reduce duplicate `search.list` calls.
+- When YouTube's daily Search Queries bucket is exhausted, VYRA automatically switches to the official `videos.list?chart=mostPopular` feed, which uses a separate quota bucket, then ranks those videos against the visitor's interests.
+- If the Popular chart is unavailable too, VYRA continues with a small built-in video catalogue instead of failing the feed.
+- No additional environment variables are required for the fallback. The YouTube API key remains server-only.

@@ -619,3 +619,9 @@ body{background:#08080d}
 .watch-hub-foot button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d4b979;font-size:9px}
 @media(max-width:900px){.how-grid .how-card{min-height:225px;padding:18px}.how-card h3{font-size:20px}}
 @media(max-width:600px){.how-grid{grid-template-columns:1fr}.how-grid .how-card{min-height:190px}.feed-selected-summary>span{width:100%}.feed-selected-summary>button.feed-reset-button{margin-left:0}.feed-category-pills{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.feed-category-pills button{white-space:nowrap}.feed-active-filters{gap:6px}.feed-active-filters button.clear-filters{margin-left:0}.watch-hub-backdrop{align-items:flex-end;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.watch-hub-panel{width:100%;max-height:91dvh;padding:16px;border-radius:15px 15px 10px 10px}.watch-hub-play img{width:80px}.watch-hub-tabs{gap:5px}.watch-hub-tabs button{padding:8px;font-size:8px}.watch-hub-foot{align-items:flex-start}.watch-hub-foot span{max-width:45%;line-height:1.5}}
+
+/* Graceful quota fallback — keeps discovery visible without blocking playback. */
+.quota-fallback-note{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:12px 14px;border:1px solid #c6a15b45;border-radius:7px;background:linear-gradient(100deg,#c6a15b12,#6e58ff0a);color:#c9bda8;font-size:9px;line-height:1.6}
+.quota-fallback-note a{flex:none;display:inline-flex;align-items:center;gap:5px;color:#e0c17c;text-decoration:none;font-weight:700;white-space:nowrap}
+.quota-fallback-note a:hover{text-decoration:underline}
+@media(max-width:600px){.quota-fallback-note{align-items:flex-start;flex-direction:column;gap:7px}}
