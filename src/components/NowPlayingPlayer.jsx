@@ -40,7 +40,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
       if(!alive||!YT||!mountRef.current)return;
       playerRef.current=new YT.Player(mountRef.current,{videoId:video.id, playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},events:{
         onReady:()=>{if(alive){setPlaying(true);try{playerRef.current?.loadVideoById(videoIdRef.current)}catch{}}},
-        onStateChange:e=>{const state=e.data===YT.PlayerState.PLAYING?'play':e.data===YT.PlayerState.PAUSED?'pause':e.data===YT.PlayerState.ENDED?'ended':'buffering';if(state==='play')setPlaying(true);if(state==='pause'||state==='ended')setPlaying(false);try{window.dispatchEvent(new CustomEvent('vyra:player-state',{detail:{action:state,currentTime:playerRef.current?.getCurrentTime?.()||0,source:'local'}}))}catch{}}
+        onStateChange:e=>{const state=e.data===YT.PlayerState.PLAYING?'play':e.data===YT.PlayerState.PAUSED?'pause':e.data===YT.PlayerState.ENDED?'ended':'buffering';if(state==='play')setPlaying(true);if(state==='pause'||state==='ended')setPlaying(false);if(state==='ended'){window.dispatchEvent(new CustomEvent('vyra:song-ended'));window.dispatchEvent(new CustomEvent('vyra:queue-ended'))}try{window.dispatchEvent(new CustomEvent('vyra:player-state',{detail:{action:state,currentTime:playerRef.current?.getCurrentTime?.()||0,source:'local'}}))}catch{}}
       }});
     }).catch(()=>{});
     return()=>{alive=false;try{playerRef.current?.destroy()}catch{}playerRef.current=null};
