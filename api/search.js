@@ -10,7 +10,7 @@ export default async function handler(req,res){
   if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
   const key=process.env.YOUTUBE_API_KEY;
   if(!key)return res.status(503).json({error:'YouTube API is not configured. Add YOUTUBE_API_KEY in Vercel environment variables.'});
-  const q=String(req.query.q||'trending music videos').replace(/\\s+/g,' ').trim().slice(0,500);
+  const q=String(req.query.q||'trending music videos').replace(/\s+/g,' ').trim().slice(0,500);
   const region=String(req.query.region||'BD').toUpperCase();
   const language=String(req.query.language||'mixed').toLowerCase();
   const pageToken=String(req.query.pageToken||'').slice(0,200);

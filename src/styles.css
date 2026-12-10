@@ -561,3 +561,61 @@ body{background:#08080d}
 @keyframes feedFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes feedRiseIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.feed-settings-backdrop{align-items:flex-end;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.feed-settings-modal{width:100%;max-height:90dvh;border-radius:15px 15px 10px 10px;padding:17px}.feed-settings-modal .feed-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feed-settings-modal .feed-settings-foot{gap:8px}.feed-settings-modal .feed-settings-foot .gold-button{white-space:nowrap}}
+
+/* Interactive discovery steps and responsive personal library. */
+.how-grid .how-card{position:relative;display:block;width:100%;min-height:242px;padding:22px;text-align:left;color:var(--champagne);font:inherit;border:1px solid #ffffff18;border-radius:10px;background:linear-gradient(145deg,#ffffff08,#ffffff02);transition:transform .25s,border-color .25s,background .25s}
+.how-grid .how-card:hover{transform:translateY(-4px);border-color:#d7b56f88;background:linear-gradient(145deg,#d7b56f12,#ffffff03)}
+.how-grid .how-card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.how-card>span{position:absolute;top:17px;right:18px;color:#8d7d65;font:24px 'Instrument Serif'}
+.how-card h3{margin:20px 0 8px;color:#f2e7d2;font:22px 'Instrument Serif'}
+.how-card p{max-width:260px;margin:0;color:#a99d8d;font-size:10px;line-height:1.8}
+.how-card-action{display:flex;align-items:center;gap:6px;margin-top:17px;color:#c8ab70;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.feed-selected-summary{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:14px 0 2px;padding:10px;border:1px solid #ffffff12;border-radius:8px;background:#05040955}
+.feed-selected-summary>span{margin-right:3px;color:#948775;font-size:8px;font-weight:800;letter-spacing:1.3px}
+.feed-selected-summary>button{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #c6a15b55;border-radius:20px;background:#c6a15b12;color:#f0dfbf;font-size:8px}
+.feed-selected-summary>button.custom-signal{border-color:#8d7ce088;color:#d9ceff}
+.feed-selected-summary>button.feed-reset-button{margin-left:auto;border-color:#ffffff25;background:transparent;color:#a99d8d}
+.feed-category-pills,.feed-active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:-5px 0 13px}
+.feed-category-pills button,.feed-active-filters button{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #ffffff1b;border-radius:30px;background:#ffffff05;color:#9e968a;font-size:8px;transition:.18s}
+.feed-category-pills button.active,.feed-category-pills button:hover,.feed-active-filters button:hover{border-color:#c6a15b88;background:#c6a15b13;color:#f4e7c8}
+.feed-active-filters{margin:0 0 20px}
+.feed-active-filters>span{color:#8e816d;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.feed-active-filters button.custom-signal{border-color:#8d7ce066;color:#d8caff}
+.feed-active-filters button.clear-filters{margin-left:auto;border-color:#c6a15b66;color:#d4b979;background:#c6a15b0d}
+.video-meta .video-title{display:block;max-width:100%;padding:0;border:0;background:transparent;text-align:left;color:#e5d9c1;font:500 11px/1.5 'DM Sans';margin:0 0 4px;cursor:pointer}
+.video-meta .video-title:hover{color:#d7b56f}
+.empty-state-card{max-width:450px;padding:26px;border:1px solid #c6a15b35;border-radius:12px;background:linear-gradient(145deg,#1a1715,#100f14);text-align:center}
+.empty-state-card h3{margin:0 0 8px;color:#f4e7c8;font:26px 'Instrument Serif'}
+.empty-state-card p{margin:0 0 17px;color:#a99d8d;font-size:10px;line-height:1.7}
+.empty-state-card .watch-hub-secondary{margin-left:12px}
+.watch-hub-backdrop{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:20px;background:#050409df;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);animation:feedFadeIn .18s ease-out}
+.watch-hub-panel{width:min(740px,100%);max-height:min(88dvh,790px);display:flex;flex-direction:column;overflow:hidden;padding:clamp(18px,3vw,28px);border:1px solid #d7b56f66;border-radius:15px;background:linear-gradient(145deg,#1a1718,#0d0c12);box-shadow:0 28px 100px #000d;animation:feedRiseIn .22s ease-out}
+.watch-hub-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.watch-hub-head h2{margin:8px 0;color:#f4e7c8;font:clamp(30px,4vw,40px)/1 'Instrument Serif'}
+.watch-hub-head h2 em{color:var(--gold);font-weight:400}
+.watch-hub-head p{max-width:500px;margin:0;color:#a99d8d;font-size:10px;line-height:1.7}
+.watch-hub-head>button{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:50%;background:#ffffff08;color:#e7d9ff}
+.watch-hub-tabs{display:flex;gap:8px;margin:22px 0 14px;padding-bottom:13px;border-bottom:1px solid #ffffff15}
+.watch-hub-tabs button{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #ffffff19;border-radius:6px;background:#ffffff05;color:#a99d8d;font-size:9px}
+.watch-hub-tabs button.active{border-color:#d7b56f77;background:#c6a15b14;color:#f4e7c8}
+.watch-hub-tabs b{color:#d7b56f;font-size:8px}
+.watch-hub-list{flex:1;min-height:130px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#76603b transparent}
+.watch-hub-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff0d}
+.watch-hub-play{min-width:0;flex:1;display:flex;align-items:center;gap:11px;padding:0;text-align:left;border:0;background:transparent;color:#f4e7c8}
+.watch-hub-play img{flex:none;width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#17151a}
+.watch-hub-play span{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+.watch-hub-play b{font-size:10px;line-height:1.45}
+.watch-hub-play small{color:#928878;font-size:8px}
+.watch-hub-play>svg{flex:none;color:#c6a15b}
+.watch-hub-save{width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid #c6a15b55;border-radius:6px;background:#c6a15b0c;color:#d7b56f}
+.watch-hub-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;padding:26px;text-align:center}
+.watch-hub-empty .how-icon{margin-bottom:12px}
+.watch-hub-empty h3{margin:0 0 7px;color:#f4e7c8;font:25px 'Instrument Serif'}
+.watch-hub-empty p{max-width:390px;margin:0 0 18px;color:#a99d8d;font-size:10px;line-height:1.7}
+.watch-hub-empty .gold-button{margin-bottom:9px}
+.watch-hub-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:1px solid #ffffff22;border-radius:5px;background:#ffffff05;color:#c6b99f;font-size:9px}
+.watch-hub-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding-top:13px;border-top:1px solid #ffffff15}
+.watch-hub-foot span{color:#8f8678;font-size:8px}
+.watch-hub-foot button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d4b979;font-size:9px}
+@media(max-width:900px){.how-grid .how-card{min-height:225px;padding:18px}.how-card h3{font-size:20px}}
+@media(max-width:600px){.how-grid{grid-template-columns:1fr}.how-grid .how-card{min-height:190px}.feed-selected-summary>span{width:100%}.feed-selected-summary>button.feed-reset-button{margin-left:0}.feed-category-pills{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.feed-category-pills button{white-space:nowrap}.feed-active-filters{gap:6px}.feed-active-filters button.clear-filters{margin-left:0}.watch-hub-backdrop{align-items:flex-end;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.watch-hub-panel{width:100%;max-height:91dvh;padding:16px;border-radius:15px 15px 10px 10px}.watch-hub-play img{width:80px}.watch-hub-tabs{gap:5px}.watch-hub-tabs button{padding:8px;font-size:8px}.watch-hub-foot{align-items:flex-start}.watch-hub-foot span{max-width:45%;line-height:1.5}}

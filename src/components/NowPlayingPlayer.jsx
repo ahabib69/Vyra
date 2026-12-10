@@ -16,11 +16,14 @@ function loadYouTubeAPI(){
   if(window.YT?.Player)return Promise.resolve(window.YT);
   if(!ytPromise){
     ytPromise=new Promise(resolve=>{
+      let timeout,settled=false;
+      const finish=value=>{if(settled)return;settled=true;window.clearTimeout(timeout);resolve(value)};
       const previous=window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady=()=>{previous?.();resolve(window.YT)};
-      if(!document.querySelector('script[data-vyra-youtube-api]')){
-        const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.dataset.vyraYoutubeApi='true';document.head.appendChild(script);
-      }
+      window.onYouTubeIframeAPIReady=()=>{try{previous?.()}finally{finish(window.YT||null)}};
+      let script=document.querySelector('script[data-vyra-youtube-api]');
+      if(!script){script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.dataset.vyraYoutubeApi='true';document.head.appendChild(script)}
+      script.addEventListener('error',()=>{ytPromise=null;finish(null)},{once:true});
+      timeout=window.setTimeout(()=>{if(!window.YT?.Player)ytPromise=null;finish(window.YT||null)},12000);
     });
   }
   return ytPromise;
@@ -37,7 +40,8 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
   useEffect(()=>{
     let alive=true;const initialVideoId=video.id;
     loadYouTubeAPI().then(YT=>{
-      if(!alive||!YT||!mountRef.current)return;
+      if(!alive||!mountRef.current)return;
+      if(!YT?.Player){setPlayerError('YouTube playback could not initialize. Check your connection and try again.');return}
       playerRef.current=new YT.Player(mountRef.current,{videoId:video.id, playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},events:{
         onReady:()=>{if(alive){setPlaying(true);if(videoIdRef.current!==initialVideoId){try{playerRef.current?.loadVideoById(videoIdRef.current)}catch{}}else{const start=Number(new URLSearchParams(location.search).get('t')||0);if(start>0)try{playerRef.current?.seekTo(start,true)}catch{}}}},
         onError:e=>{const messages={2:'This video has an invalid ID.',5:'This video cannot be played in the HTML5 player.',100:'This video is unavailable or private.',101:'The creator does not allow embedded playback.',150:'The creator does not allow embedded playback.'};setPlayerError(messages[e.data]||'This video could not be loaded.')},
