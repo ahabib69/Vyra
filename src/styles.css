@@ -549,3 +549,15 @@ body{background:#08080d}
  .conversion-final .conversion-primary{max-width:320px}
 }
 @media(prefers-reduced-motion:reduce){.conversion-preview>img,.conversion-play,.conversion-primary,.how-grid article{transition:none}}
+
+
+/* Feed customizer opens as a focused, reliable dialog */
+.feed-settings-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:#050409d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:feedFadeIn .18s ease-out}
+.feed-settings-modal{width:min(680px,100%);max-height:min(88dvh,780px);overflow-y:auto;margin:0;padding:clamp(18px,3vw,28px);border:1px solid #d7b56f66;border-radius:15px;box-shadow:0 28px 100px #000c;animation:feedRiseIn .22s ease-out}
+.feed-settings-modal .feed-settings-head>button{flex:none}
+.feed-settings-modal .feed-prompt-input{min-height:125px}
+.feed-settings-modal .feed-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.feed-settings-modal .feed-settings-foot{position:sticky;bottom:-1px;margin:16px -2px -2px;padding:13px 2px 2px;background:linear-gradient(0deg,#100e16 78%,transparent)}
+@keyframes feedFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes feedRiseIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.feed-settings-backdrop{align-items:flex-end;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.feed-settings-modal{width:100%;max-height:90dvh;border-radius:15px 15px 10px 10px;padding:17px}.feed-settings-modal .feed-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feed-settings-modal .feed-settings-foot{gap:8px}.feed-settings-modal .feed-settings-foot .gold-button{white-space:nowrap}}
