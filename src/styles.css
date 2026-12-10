@@ -336,7 +336,7 @@ body{background:#08080d}
  .entry-spotlight-copy{padding:10px 12px 12px}
  .entry-spotlight-copy h3{font-size:14px;margin:6px 0}
  .entry-spotlight-copy blockquote{font-size:10px;margin:8px 0}
- .boomer{left:auto;right:9px;bottom:calc(78px + env(safe-area-inset-bottom));transform:scale(.82);transform-origin:bottom right}
+ .boomer{left:8px;right:auto;bottom:calc(78px + env(safe-area-inset-bottom));transform:scale(.82);transform-origin:bottom left}
  .boomer-tools{opacity:1}
  .discovery-rail{margin-top:42px}
  .rail-track{grid-auto-columns:158px}
