@@ -187,3 +187,7 @@
  .watch-float-v2{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;width:auto}
  .watch-float-v2.is-positioned{left:auto;right:auto;top:auto;bottom:auto;width:min(var(--wfp-width),calc(100vw - 16px))!important;height:min(72dvh,680px)!important}
 }
+
+@media(max-width:700px){
+ .watch-float-v2.is-positioned{left:var(--wfp-left)!important;top:var(--wfp-top)!important;right:auto!important;bottom:auto!important;width:min(380px,calc(100vw - 16px))!important}
+}
