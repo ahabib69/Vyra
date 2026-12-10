@@ -116,14 +116,14 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
     </header>
 
     {/* Minimized mode keeps the same YouTube player mounted so audio continues uninterrupted. */}
-    {minimized?<div className="wfp-mini" onClick={()=>setMinimized(false)}><img src={video.thumbnail||'https://i.ytimg.com/vi/'+video.id+'/mqdefault.jpg'} alt=""/><span className="wfp-mini-copy"><b>{title}</b><small>{video.channel||'YouTube'}</small></span><button aria-label={playing?'Pause':'Play'} onClick={e=>{e.stopPropagation();togglePlayback()}}>{playing?<Pause/>:<Play/>}</button><button aria-label="Close player" onClick={e=>{e.stopPropagation();onClose()}}><X/></button></div>:
-    <div className="wfp-body">
+    {minimized&&<div className="wfp-mini" onClick={()=>setMinimized(false)}><img src={video.thumbnail||'https://i.ytimg.com/vi/'+video.id+'/mqdefault.jpg'} alt=""/><span className="wfp-mini-copy"><b>{title}</b><small>{video.channel||'YouTube'}</small></span><button aria-label={playing?'Pause':'Play'} onClick={e=>{e.stopPropagation();togglePlayback()}}>{playing?<Pause/>:<Play/>}</button><button aria-label="Close player" onClick={e=>{e.stopPropagation();onClose()}}><X/></button></div>}
+    <div className="wfp-body" style={minimized?{display:'none'}:undefined}>
       {/* Video remains in a fixed 16:9 frame while the surrounding player changes size. */}
       <div className="wfp-main"><div className="wfp-video"><div ref={mountRef} className="wfp-youtube-mount"/></div><div className="wfp-meta"><div className="wfp-now-title" title={title}>{title}</div><div className="wfp-now-channel">{video.channel||'YouTube'}</div><button className="wfp-save" onClick={onSave}>{isSaved?<Check/>:<Plus/>}</button></div></div>
       {/* Recommendations remain in a bounded, independently scrollable panel. */}
       <aside className={'wfp-next'+(fullscreen?' fullscreen-open':'')+(nextOpen?' mobile-open':'')}><div className="wfp-next-head"><div><small>KEEP THE MOMENT</small><h3>Up next <span>✦</span></h3></div><span>{next.length} picks</span><button className="wfp-next-close" onClick={()=>setNextOpen(false)}><ChevronDown/></button></div>{next.slice(0,5).map((v,i)=><button className="wfp-next-item" key={v.id} onClick={()=>onPlayNext(v)}><img src={v.thumbnail||'https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg'} alt=""/><span><b>{decodeTitle(v.title)}</b><small>{v.channel||'YouTube'}</small></span><Play size={14}/></button>)}</aside>
       <button className="wfp-mobile-next" onClick={()=>setNextOpen(v=>!v)}>{nextOpen?'Hide':'Up next'} · {next.length} <ChevronDown size={15}/></button>
-    </div>}
+    </div>
     {/* Resize handle is touch-safe and only shown while the full player is open. */}
     {!minimized&&!fullscreen&&!fallbackFullscreen&&<button className="wfp-resize" aria-label="Resize player" onPointerDown={startResize} onPointerMove={moveResize} onPointerUp={stopResize} onPointerCancel={stopResize}><span/></button>}
   </section>;
