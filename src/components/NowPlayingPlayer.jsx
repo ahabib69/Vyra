@@ -32,7 +32,6 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
   const [size,setSize]=useState(()=>{try{return JSON.parse(localStorage.getItem('vyra-player-size'))||SIZES.medium}catch{return SIZES.medium}});
   const [position,setPosition]=useState(null),[minimized,setMinimized]=useState(false),[fullscreen,setFullscreen]=useState(false),[fallbackFullscreen,setFallbackFullscreen]=useState(false),[playing,setPlaying]=useState(true),[nextOpen,setNextOpen]=useState(false);
   const title=decodeTitle(video?.title||'Untitled video');
-  const [ytReady,setYtReady]=useState(false);
 
   /* Create one IFrame API player; changing videos loads into the same player instance. */
   useEffect(()=>{
@@ -40,7 +39,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
     loadYouTubeAPI().then(YT=>{
       if(!alive||!YT||!mountRef.current)return;
       playerRef.current=new YT.Player(mountRef.current,{videoId:video.id, playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},events:{
-        onReady:()=>{if(alive){setYtReady(true);setPlaying(true)}},
+        onReady:()=>{if(alive){setPlaying(true);try{playerRef.current?.loadVideoById(videoIdRef.current)}catch{}}},
         onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING)setPlaying(true);if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)setPlaying(false)}
       }});
     }).catch(()=>{});
