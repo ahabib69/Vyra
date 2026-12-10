@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "VYRA — Watch Beyond. Feel Everything.",
+  "short_name": "VYRA",
+  "description": "A premium music-video discovery universe.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090a12",
+  "theme_color": "#090a12",
+  "icons": [
+    {"src":"/icons/vyra.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
