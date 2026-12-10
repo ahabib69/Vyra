@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" aria-labelledby="title desc">
+<title id="title">VYRA's neon gorilla diva mascot</title><desc id="desc">A cheerful, fluffy orangutan-inspired mascot wearing a red dress, black leather jacket, pearl necklace, pink heart sunglasses and a tiny golden crown.</desc>
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a66b43"/><stop offset=".42" stop-color="#593522"/><stop offset="1" stop-color="#1b1112"/></linearGradient>
+ <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#d9c9b6"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5b63"/><stop offset=".5" stop-color="#b81732"/><stop offset="1" stop-color="#650d29"/></linearGradient>
+ <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42404b"/><stop offset=".4" stop-color="#111018"/><stop offset="1" stop-color="#05050a"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a0"/><stop offset=".5" stop-color="#e7a92f"/><stop offset="1" stop-color="#9d5a12"/></linearGradient>
+ <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9be8"/><stop offset="1" stop-color="#9b35ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="lace" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q3 0 6 6 T12 6 M6 0V12" fill="none" stroke="#ffb3a9" stroke-opacity=".28" stroke-width="1"/></pattern>
+</defs>
+<!-- neon rim light -->
+<path d="M67 517 Q35 447 58 346 Q18 280 65 192 Q83 135 145 119 Q142 69 193 58 Q242 42 277 88 Q332 87 351 142 Q390 196 355 267 Q393 358 355 454 L338 523Z" fill="none" stroke="#a64cff" stroke-width="8" opacity=".35" filter="url(#glow)"/>
+<!-- legs and feet -->
+<path d="M143 448 Q137 494 121 512 Q96 526 73 539 Q66 550 88 552 L173 546 Q193 534 183 515 L190 458Z" fill="url(#fur)" stroke="#170e12" stroke-width="5"/>
+<path d="M260 448 Q276 493 294 510 Q322 520 342 538 Q350 550 329 553 L245 546 Q226 533 236 512 L220 457Z" fill="url(#fur)" stroke="#170e12" stroke-width="5"/>
+<path d="M75 536 Q110 520 166 535 Q180 545 168 553 L77 556 Q53 552 75 536Z" fill="url(#gold)" stroke="#6e3d19" stroke-width="4"/>
+<path d="M249 535 Q296 518 346 537 Q365 551 339 556 L251 555 Q230 549 249 535Z" fill="url(#gold)" stroke="#6e3d19" stroke-width="4"/>
+<g fill="none" stroke="#8d4e1d" stroke-width="3"><path d="M95 540l-8 12m29-15-2 16m28-15 4 15m127-13 8 13m22-15 4 16m23-13 9 12"/></g>
+<!-- body silhouette -->
+<path d="M82 236 Q57 277 60 361 Q60 442 115 479 Q178 518 270 493 Q347 474 361 402 Q377 322 333 252 Q295 197 209 198 Q124 197 82 236Z" fill="url(#fur)" stroke="#1a1011" stroke-width="7"/>
+<!-- fluffy belly -->
+<path d="M108 354 Q94 412 137 465 Q180 505 252 489 Q316 480 335 420 Q349 369 309 333 Q259 300 178 317 Q128 323 108 354Z" fill="url(#cream)" stroke="#bca995" stroke-width="4"/>
+<path d="M112 370 Q150 338 203 349 Q272 331 322 374" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
+<!-- arms behind jacket -->
+<path d="M89 251 Q47 292 48 378 Q48 419 77 435 Q101 443 113 411 L137 310Z" fill="url(#fur)" stroke="#1b1112" stroke-width="7"/>
+<path d="M322 245 Q373 268 376 344 Q380 400 347 418 Q321 425 309 393 L287 300Z" fill="url(#fur)" stroke="#1b1112" stroke-width="7"/>
+<!-- dress -->
+<path d="M112 238 Q142 210 184 216 L246 215 Q292 220 319 255 L337 367 Q292 405 208 402 Q128 400 88 365Z" fill="url(#red)" stroke="#5b1025" stroke-width="6"/>
+<path d="M112 238 Q142 210 184 216 L246 215 Q292 220 319 255 L337 367 Q292 405 208 402 Q128 400 88 365Z" fill="url(#lace)"/>
+<path d="M116 250 Q204 277 318 250" fill="none" stroke="#ffb0a5" stroke-opacity=".45" stroke-width="5"/>
+<!-- jacket -->
+<path d="M103 229 Q78 243 68 300 L87 374 Q103 392 127 380 L151 282 L175 242 Q140 216 103 229Z" fill="url(#leather)" stroke="#05050a" stroke-width="7"/>
+<path d="M283 229 Q322 225 340 259 L359 346 Q356 375 330 386 L305 366 L277 281 L257 244Z" fill="url(#leather)" stroke="#05050a" stroke-width="7"/>
+<path d="M119 234 L159 253 L139 302 L113 369 M285 237 L261 256 L286 304 L320 370" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M92 285 L122 298 M312 286 L338 278" stroke="#c9b5a0" stroke-width="3" opacity=".6"/>
+<path d="M104 325 L130 334 M300 330 L329 322" stroke="#e9b85a" stroke-width="4"/>
+<!-- neck and head -->
+<path d="M163 185 Q160 215 173 235 Q205 257 247 234 Q260 213 254 182Z" fill="url(#fur)"/>
+<path d="M91 100 Q105 37 207 31 Q308 34 329 117 Q342 185 296 231 Q263 268 204 261 Q138 254 104 209 Q71 165 91 100Z" fill="url(#fur)" stroke="#201116" stroke-width="7"/>
+<!-- face mask -->
+<path d="M126 131 Q147 100 202 104 Q268 98 296 143 Q304 188 268 221 Q231 252 183 229 Q132 210 126 169Z" fill="#d9a47d" stroke="#6d3d2e" stroke-width="4"/>
+<ellipse cx="157" cy="166" rx="29" ry="35" fill="#e9b995"/><ellipse cx="265" cy="166" rx="29" ry="35" fill="#e9b995"/>
+<!-- eyes -->
+<ellipse cx="164" cy="153" rx="13" ry="17" fill="#fff"/><ellipse cx="257" cy="153" rx="13" ry="17" fill="#fff"/>
+<ellipse cx="168" cy="156" rx="7" ry="10" fill="#25151a"/><ellipse cx="253" cy="156" rx="7" ry="10" fill="#25151a"/>
+<circle cx="170" cy="151" r="3" fill="#fff"/><circle cx="255" cy="151" r="3" fill="#fff"/>
+<path d="M143 131 Q160 119 180 130 M239 130 Q259 117 278 131" fill="none" stroke="#30191a" stroke-width="7" stroke-linecap="round"/>
+<!-- muzzle and nose -->
+<path d="M166 177 Q204 153 250 177 Q270 198 247 218 Q206 242 169 216 Q148 198 166 177Z" fill="#f3d0b4" stroke="#8b5945" stroke-width="4"/>
+<ellipse cx="205" cy="185" rx="26" ry="17" fill="#24171b"/>
+<ellipse cx="195" cy="181" rx="5" ry="3" fill="#fff" opacity=".7"/>
+<!-- open happy mouth -->
+<path d="M169 205 Q206 188 245 205 Q242 243 207 246 Q177 241 169 205Z" fill="#45111f" stroke="#6c2831" stroke-width="4"/>
+<path d="M178 207 Q207 197 237 207 L232 218 Q205 225 182 217Z" fill="#fff2e6"/>
+<path d="M188 231 Q207 236 226 229" fill="none" stroke="#ff7691" stroke-width="5" stroke-linecap="round"/>
+<!-- hair -->
+<path d="M91 123 Q70 161 91 226 Q56 204 60 151 Q55 82 111 49 Q145 18 210 24 Q287 12 328 75 Q353 116 330 173 Q322 117 291 94 Q247 67 204 78 Q147 70 111 119Z" fill="#1b1015" stroke="#0b090d" stroke-width="5"/>
+<path d="M100 118 Q75 190 102 244 M119 97 Q94 168 119 231 M301 101 Q331 160 305 226" fill="none" stroke="#74412f" stroke-width="7" stroke-linecap="round"/>
+<!-- sunglasses perched -->
+<path d="M128 88 Q132 48 176 58 Q198 63 194 101 Q190 125 161 119 Q128 114 128 88Z" fill="#151322" fill-opacity=".88" stroke="url(#pink)" stroke-width="8"/>
+<path d="M207 83 Q210 45 251 52 Q282 59 270 101 Q263 124 235 116 Q205 110 207 83Z" fill="#151322" fill-opacity=".88" stroke="url(#pink)" stroke-width="8"/>
+<path d="M193 82 Q201 72 210 80" fill="none" stroke="#ff8de6" stroke-width="7"/>
+<path d="M139 69l35 34m47-38 29 34" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>
+<!-- pearl necklace -->
+<path d="M155 229 Q205 275 264 229" fill="none" stroke="#fff1df" stroke-width="6"/>
+<g fill="#fff4df" stroke="#b8a28d" stroke-width="1.5"><circle cx="159" cy="235" r="7"/><circle cx="173" cy="246" r="7"/><circle cx="189" cy="254" r="7"/><circle cx="206" cy="258" r="7"/><circle cx="223" cy="255" r="7"/><circle cx="240" cy="247" r="7"/><circle cx="255" cy="236" r="7"/></g>
+<!-- crown -->
+<path d="M145 48 L137 13 L174 34 L203 2 L229 35 L267 12 L260 53Z" fill="url(#gold)" stroke="#7a4b13" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="203" cy="19" r="6" fill="#ff72cb"/><circle cx="145" cy="37" r="5" fill="#fff3a6"/><circle cx="260" cy="36" r="5" fill="#fff3a6"/>
+<!-- sparkle accents -->
+<g fill="none" stroke="#d98cff" stroke-width="5" stroke-linecap="round" filter="url(#glow)"><path d="M45 166l5-15 5 15 15 5-15 5-5 15-5-15-15-5Z"/><path d="M354 185l4-12 4 12 12 4-12 4-4 12-4-12-12-4Z"/></g>
+</svg>
