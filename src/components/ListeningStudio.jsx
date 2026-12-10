@@ -7,7 +7,7 @@ const decode=s=>{const el=document.createElement('textarea');el.innerHTML=s||'';
 
 /* Listening Studio keeps queue and custom playlists on this device. */
 export default function ListeningStudio({video,items=[],history=[],saved=[],onPlay,onSave,onClose,mood='For you'}){
-  const [tab,setTab]=useState('Queue'),[queue,setQueue]=useState(()=>read('vyra-queue',[])),[lists,setLists]=useState(()=>read('vyra-playlists',[])),[name,setName]=useState(''),[renameId,setRenameId]=useState(''),[sleep,setSleep]=useState('off'),[repeat,setRepeat]=useState(false),[shuffle,setShuffle]=useState(false),[audioOnly,setAudioOnly]=useState(false),[position,setPosition]=useState(0),[toast,setToast]=useState(''),[dragIndex,setDragIndex]=useState(-1);
+  const [tab,setTab]=useState('Queue'),[queue,setQueue]=useState(()=>read('vyra-queue',[])),[lists,setLists]=useState(()=>read('vyra-playlists',[])),[name,setName]=useState(''),[sleep,setSleep]=useState('off'),[repeat,setRepeat]=useState(false),[shuffle,setShuffle]=useState(false),[audioOnly,setAudioOnly]=useState(false),[position,setPosition]=useState(0),[toast,setToast]=useState(''),[dragIndex,setDragIndex]=useState(-1);
   const timer=useRef(null);
   useEffect(()=>{write('vyra-queue',queue)},[queue]);useEffect(()=>{write('vyra-playlists',lists)},[lists]);
   useEffect(()=>{document.documentElement.classList.toggle('vyra-audio-only',audioOnly);return()=>document.documentElement.classList.remove('vyra-audio-only')},[audioOnly]);
@@ -17,7 +17,7 @@ export default function ListeningStudio({video,items=[],history=[],saved=[],onPl
   useEffect(()=>{const ended=()=>{if(repeat&&video){onPlay(video);return}if(queue.length){const [first,...rest]=queue;setQueue(rest);onPlay(first)}};window.addEventListener('vyra:queue-ended',ended);return()=>window.removeEventListener('vyra:queue-ended',ended)},[repeat,video,queue,onPlay]);
   const add=v=>{if(v&&!queue.some(x=>x.id===v.id)){setQueue(q=>[...q,v]);setToast('Added to queue')}};
   const move=(from,to)=>{if(to<0||to>=queue.length||from===to)return;setQueue(q=>{const copy=[...q],item=copy.splice(from,1)[0];copy.splice(to,0,item);return copy})};
-  const playNext=v=>{if(!v)return;setQueue(q=>[v,...q.filter(x=>x.id!==v.id)]);onPlay(v)};
+  const playNext=v=>{if(!v)return;setQueue(q=>[v,...q.filter(x=>x.id!==v.id)]);setToast('Added to the front of the queue')};
   const createList=()=>{if(!name.trim())return;setLists(v=>[{id:crypto.randomUUID(),name:name.trim(),videos:[]},...v]);setName('')};
   const saveToList=id=>setLists(v=>v.map(list=>list.id===id?{...list,videos:list.videos.some(x=>x.id===video?.id)?list.videos:[video,...list.videos]}:list));
   const share=async()=>{if(!video)return;const url=new URL(location.href);url.searchParams.set('v',video.id);url.searchParams.set('t',String(Math.floor(position)));try{await navigator.clipboard.writeText(url.toString());setToast('Timestamp link copied')}catch{setToast(url.toString())}};
