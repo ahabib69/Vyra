@@ -40,7 +40,7 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
       if(!alive||!YT||!mountRef.current)return;
       playerRef.current=new YT.Player(mountRef.current,{videoId:video.id, playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},events:{
         onReady:()=>{if(alive){setPlaying(true);try{playerRef.current?.loadVideoById(videoIdRef.current)}catch{}}},
-        onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING)setPlaying(true);if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)setPlaying(false)}
+        onStateChange:e=>{const state=e.data===YT.PlayerState.PLAYING?'play':e.data===YT.PlayerState.PAUSED?'pause':e.data===YT.PlayerState.ENDED?'ended':'buffering';if(state==='play')setPlaying(true);if(state==='pause'||state==='ended')setPlaying(false);try{window.dispatchEvent(new CustomEvent('vyra:player-state',{detail:{action:state,currentTime:playerRef.current?.getCurrentTime?.()||0,source:'local'}}))}catch{}}
       }});
     }).catch(()=>{});
     return()=>{alive=false;try{playerRef.current?.destroy()}catch{}playerRef.current=null};
@@ -51,6 +51,10 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
     try{playerRef.current?.loadVideoById(video.id);setPlaying(true)}catch{}
   },[video?.id]);
   const togglePlayback=useCallback(()=>{const p=playerRef.current;if(!p)return;try{if(p.getPlayerState()===1){p.pauseVideo();setPlaying(false)}else{p.playVideo();setPlaying(true)}}catch{}},[]);
+  /* Accept room sync and lock-screen playback commands without recreating the iframe. */
+  useEffect(()=>{const command=e=>{const p=playerRef.current,d=e.detail||{};try{if(d.action==='play')p?.playVideo();if(d.action==='pause')p?.pauseVideo();if(d.action==='seek'&&Number.isFinite(d.currentTime))p?.seekTo(d.currentTime,true)}catch{}};window.addEventListener('vyra:room-command',command);window.addEventListener('vyra:player-command',command);return()=>{window.removeEventListener('vyra:room-command',command);window.removeEventListener('vyra:player-command',command)}},[]);
+  /* Media Session exposes playback controls on supported lock screens and headsets. */
+  useEffect(()=>{if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title,artist:video.channel||'VYRA',artwork:video.thumbnail?[{src:video.thumbnail,sizes:'512x512',type:'image/jpeg'}]:[]});navigator.mediaSession.setActionHandler('play',()=>playerRef.current?.playVideo());navigator.mediaSession.setActionHandler('pause',()=>playerRef.current?.pauseVideo());navigator.mediaSession.setActionHandler('nexttrack',()=>onPlayNext?.(next[0]));navigator.mediaSession.setActionHandler('seekto',d=>{if(Number.isFinite(d.seekTime))playerRef.current?.seekTo(d.seekTime,true)})}catch{}return()=>{try{['play','pause','nexttrack','seekto'].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch{}}},[title,video.channel,video.thumbnail,onPlayNext,next]);
 
   /* Persist dimensions and clamp them to the current viewport. */
   const applySize=useCallback((w,h)=>{
@@ -95,9 +99,9 @@ export default function NowPlayingPlayer({video,next=[],onPlayNext,onClose,onSav
 
   /* Desktop shortcuts are scoped to the open player and ignore text inputs. */
   useEffect(()=>{
-    const key=e=>{if(e.target.closest('input,textarea,[contenteditable="true"]'))return;if(e.key==='Escape'){if(fullscreen||fallbackFullscreen)exitFullscreen();else if(minimized)setMinimized(false)}if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.metaKey)toggleFullscreen();if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey)setMinimized(v=>!v)};
+    const key=e=>{if(e.target.closest('input,textarea,[contenteditable="true"]'))return;if(e.key==='Escape'){if(fullscreen||fallbackFullscreen)exitFullscreen();else if(minimized)setMinimized(false)}if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.metaKey)toggleFullscreen();if(e.key.toLowerCase()==='m'&&!e.ctrlKey&&!e.metaKey)setMinimized(v=>!v);if(e.key===' '&&e.target===document.body){e.preventDefault();togglePlayback()}if(e.key.toLowerCase()==='n'&&!e.ctrlKey&&!e.metaKey&&next[0])onPlayNext?.(next[0])};
     window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
-  },[fullscreen,fallbackFullscreen,minimized,toggleFullscreen,exitFullscreen]);
+  },[fullscreen,fallbackFullscreen,minimized,toggleFullscreen,exitFullscreen,togglePlayback,next,onPlayNext]);
   const swipeStart=e=>{swipeRef.current={x:e.clientX,y:e.clientY}};
   const swipeEnd=e=>{if(!swipeRef.current)return;const dy=e.clientY-swipeRef.current.y,dx=Math.abs(e.clientX-swipeRef.current.x);if(dy>65&&dx<70)setMinimized(true);swipeRef.current=null};
   const style=fullscreen||fallbackFullscreen?undefined:{width:size.width,height:minimized?72:size.height,'--wfp-width':size.width+'px',...(position?{'--wfp-left':position.left+'px','--wfp-top':position.top+'px',left:position.left,top:position.top,right:'auto',bottom:'auto'}:{})};
