@@ -625,3 +625,25 @@ body{background:#08080d}
 .quota-fallback-note a{flex:none;display:inline-flex;align-items:center;gap:5px;color:#e0c17c;text-decoration:none;font-weight:700;white-space:nowrap}
 .quota-fallback-note a:hover{text-decoration:underline}
 @media(max-width:600px){.quota-fallback-note{align-items:flex-start;flex-direction:column;gap:7px}}
+
+
+/* The maker's signature — a quiet, animated creator moment. */
+.creator-note{position:relative;isolation:isolate;display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:25px;margin:58px 0 30px;padding:27px 30px;overflow:hidden;border:1px solid #d7b56f45;border-radius:13px;background:radial-gradient(ellipse at 8% 50%,#c6a15b18,transparent 42%),linear-gradient(115deg,#17131b,#0c0b11 72%);box-shadow:0 18px 55px #0005;animation:creatorReveal .8s cubic-bezier(.2,.75,.25,1) both}
+.creator-note:before{content:"";position:absolute;inset:-1px;z-index:-1;opacity:.45;background:linear-gradient(110deg,transparent 20%,#e7c77a16 48%,transparent 72%);transform:translateX(-100%);animation:creatorShimmer 7s ease-in-out 1.2s infinite}
+.creator-note-orbit{position:relative;width:96px;height:96px;display:grid;place-items:center;border:1px solid #d7b56f55;border-radius:50%;background:radial-gradient(circle,#d7b56f20,transparent 68%);box-shadow:0 0 35px #c6a15b1a}
+.creator-note-orbit:before,.creator-note-orbit:after{content:"";position:absolute;inset:9px;border:1px solid #d7b56f2b;border-radius:50%;animation:creatorSpin 13s linear infinite}
+.creator-note-orbit:after{inset:-7px;border-color:#8d7ce044;animation-duration:19s;animation-direction:reverse}
+.creator-note-orbit span{color:#e7ca86;font:43px 'Instrument Serif';text-shadow:0 0 25px #d7b56f99;animation:creatorPulse 3s ease-in-out infinite}
+.creator-note-orbit i,.creator-note-orbit b{position:absolute;width:6px;height:6px;border-radius:50%;background:#e7ca86;box-shadow:0 0 12px #e7ca86}
+.creator-note-orbit i{top:3px;left:25px}.creator-note-orbit b{right:-5px;bottom:25px;background:#a99aff}
+.creator-note-copy{min-width:0}.creator-note-copy .eyebrow{display:flex;align-items:center;gap:8px}.creator-note-copy .eyebrow i{width:6px;height:6px;border-radius:50%;background:#d7b56f;box-shadow:0 0 10px #d7b56f;animation:creatorPulse 2s infinite}
+.creator-note-copy h2{margin:9px 0 8px;color:#f4e7c8;font:clamp(30px,3.6vw,43px)/.98 'Instrument Serif';letter-spacing:-.4px}.creator-note-copy h2 em{color:#d7b56f;font-weight:400}
+.creator-note-copy p{max-width:650px;margin:0;color:#b9ad9c;font-size:10px;line-height:1.85}
+.creator-note-copy>a{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#e0c17c;font-size:8px;font-weight:800;letter-spacing:1.15px;text-decoration:none;transition:gap .2s,color .2s}.creator-note-copy>a:hover{gap:12px;color:#f4e7c8}
+.creator-note-signature{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-left:20px;border-left:1px solid #ffffff18}.creator-note-signature small,.creator-note-signature span{color:#8f8371;font-size:7px;letter-spacing:1.35px}.creator-note-signature b{color:#f4e7c8;font:clamp(24px,3vw,35px)/1 'Instrument Serif';letter-spacing:1px}
+@keyframes creatorReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes creatorShimmer{0%,65%,100%{transform:translateX(-100%)}82%{transform:translateX(100%)}}
+@keyframes creatorSpin{to{transform:rotate(360deg)}}
+@keyframes creatorPulse{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-width:760px){.creator-note{grid-template-columns:65px minmax(0,1fr);gap:15px;margin:42px 0 24px;padding:20px 17px}.creator-note-orbit{width:62px;height:62px}.creator-note-orbit span{font-size:30px}.creator-note-orbit:before{inset:5px}.creator-note-orbit:after{inset:-5px}.creator-note-signature{grid-column:2;align-items:flex-start;padding:11px 0 0;border-left:0;border-top:1px solid #ffffff18}.creator-note-signature b{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.creator-note,.creator-note:before,.creator-note-orbit:before,.creator-note-orbit:after,.creator-note-orbit span,.creator-note-copy .eyebrow i{animation:none!important}}
