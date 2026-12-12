@@ -708,10 +708,7 @@ body{background:#08080d}
   transition:--vyra-dance-intensity 420ms ease,filter 420ms ease;
 }
 .boomer.is-idle .boomer-art{--vyra-dance-intensity:0}
-.boomer.is-dancing .boomer-art{
-  --vyra-dance-intensity:1;
-  animation:vyra-mascot-continuous 2.8s ease-in-out infinite;
-}
+.boomer.is-dancing .boomer-art{--vyra-dance-intensity:1}
 .boomer-glow{transition:opacity 420ms ease,filter 420ms ease}
 .boomer.is-dancing .boomer-glow{opacity:.86}
 @keyframes vyra-mascot-continuous{
