@@ -694,3 +694,44 @@ body{background:#08080d}
 
 /* Keep the calm idle loop consistent across the five selectable mascot poses. */
 .boomer.is-idle .boomer-art{animation:vyra-mascot-idle 5.2s ease-in-out infinite}
+
+
+/* Blend between idle and groove without restarting the motion timeline. */
+@property --vyra-dance-intensity{
+  syntax:"<number>";
+  inherits:false;
+  initial-value:0;
+}
+.boomer-art{
+  --vyra-dance-intensity:0;
+  animation:vyra-mascot-continuous 3.1s ease-in-out infinite;
+  transition:--vyra-dance-intensity 420ms ease,filter 420ms ease;
+}
+.boomer.is-idle .boomer-art{--vyra-dance-intensity:0}
+.boomer.is-dancing .boomer-art{
+  --vyra-dance-intensity:1;
+  animation:vyra-mascot-continuous 2.8s ease-in-out infinite;
+}
+.boomer-glow{transition:opacity 420ms ease,filter 420ms ease}
+.boomer.is-dancing .boomer-glow{opacity:.86}
+@keyframes vyra-mascot-continuous{
+  0%,100%{
+    transform:translate3d(0,calc(var(--vyra-dance-intensity) * 0px),0)
+      rotate(calc(var(--vyra-dance-intensity) * -0.8deg)) scale(1);
+  }
+  25%{
+    transform:translate3d(calc(var(--vyra-dance-intensity) * -1px),calc(-1px + var(--vyra-dance-intensity) * -1px),0)
+      rotate(calc(var(--vyra-dance-intensity) * -0.25deg)) scale(calc(1 + var(--vyra-dance-intensity) * .003));
+  }
+  50%{
+    transform:translate3d(0,calc(-1px + var(--vyra-dance-intensity) * -4px),0)
+      rotate(calc(var(--vyra-dance-intensity) * 1deg)) scale(calc(1 + var(--vyra-dance-intensity) * .006));
+  }
+  75%{
+    transform:translate3d(calc(var(--vyra-dance-intensity) * 1px),calc(-1px + var(--vyra-dance-intensity) * -1px),0)
+      rotate(calc(var(--vyra-dance-intensity) * .2deg)) scale(calc(1 + var(--vyra-dance-intensity) * .003));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .boomer-art{--vyra-dance-intensity:0!important;animation:none!important;transition:filter 500ms ease!important}
+}
