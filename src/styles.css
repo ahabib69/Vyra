@@ -732,3 +732,19 @@ body{background:#08080d}
 @media(prefers-reduced-motion:reduce){
   .boomer-art{--vyra-dance-intensity:0!important;animation:none!important;transition:filter 500ms ease!important}
 }
+
+
+/* Vibe Rooms connection states and setup guidance. */
+.vibe-config-note{display:grid;gap:8px;margin-top:16px;padding:14px;border:1px solid #d8a55b55;border-radius:8px;background:#d8a55b0b;color:#d9c49c;font-size:10px;line-height:1.65}
+.vibe-config-note>b{display:flex;align-items:center;gap:7px;color:#f0d59b;font-size:11px}
+.vibe-config-note p{margin:0}
+.vibe-config-note code{display:block;width:100%;padding:7px 9px;border:1px solid #ffffff16;border-radius:4px;background:#08080d;color:#f0d59b;font:10px 'Space Grotesk',monospace;letter-spacing:.3px}
+.vibe-config-note small{color:#a79d8c}
+.vibe-status{display:flex;align-items:center;gap:7px;min-height:22px;line-height:1.5}
+.vibe-status-connected{color:#8bd8ac}
+.vibe-status-connecting{color:#d9bd7e}
+.vibe-status-error{color:#f0a18e}
+.vibe-status-spin{animation:vibe-status-rotate 1s linear infinite}
+@keyframes vibe-status-rotate{to{transform:rotate(360deg)}}
+.vibe-reactions button:disabled,.vibe-actions button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.vibe-actions button:not(:disabled){cursor:pointer}
