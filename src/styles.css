@@ -748,3 +748,10 @@ body{background:#08080d}
 @keyframes vibe-status-rotate{to{transform:rotate(360deg)}}
 .vibe-reactions button:disabled,.vibe-actions button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 .vibe-actions button:not(:disabled){cursor:pointer}
+
+
+/* Keep Supabase environment variable names visibly separate in Vibe Rooms. */
+.vibe-env-list{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:2px 0}
+.vibe-env-item{display:grid;gap:5px;min-width:0;padding:9px 10px;border:1px solid #ffffff18;border-radius:6px;background:#08080d}
+.vibe-env-item>span{color:#a79d8c;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.vibe-config-note .vibe-env-item code{display:block;box-sizing:border-box;width:100%;padding:0;border:0;border-radius:0;background:transparent;color:#f0d59b;font:600 11px/1.5 'Space Grotesk',monospace;letter-spacing:.02em;white-space:normal;overflow-wrap:anywhere;word-break:normal}
