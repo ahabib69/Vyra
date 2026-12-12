@@ -691,3 +691,6 @@ body{background:#08080d}
   }
   .boomer.is-dancing .boomer-art{filter:drop-shadow(0 0 4px #c77cff44)}
 }
+
+/* Keep the calm idle loop consistent across the five selectable mascot poses. */
+.boomer.is-idle .boomer-art{animation:vyra-mascot-idle 5.2s ease-in-out infinite}
