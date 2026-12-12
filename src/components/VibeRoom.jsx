@@ -40,6 +40,7 @@ export default function VibeRoom({video,onClose}){
  },[joined,client,code,myId,name,mode,canControl,video?.id,video?.title,chatOpen]);
  useEffect(()=>{if(joined&&initial&&initial!==code){setDraft(initial);setCode(initial)}},[initial,joined,code]);
  const join=value=>{if(!client){setStatus('Supabase client settings are missing in this Vercel project.');return}const c=cleanCode(value||makeCode());if(c.length<4){setStatus('Enter a room code with at least 4 characters.');return}localStorage.setItem('vyra-room-name',name);setCode(c);setDraft(c);history.replaceState(history.state,'',location.pathname+'?room='+c);setJoined(true)};
+ useEffect(()=>{if(initial&&client){setCode(initial);setDraft(initial);setJoined(true)}},[]);
  const leave=()=>{setJoined(false);setConnection('idle');setCode('');setMembers([]);history.replaceState(history.state,'',location.pathname+location.hash)};
  const copy=async()=>{try{await navigator.clipboard.writeText(shareUrl);notify('Invite link copied!')}catch{notify('Room code: '+code)}};
  const send=async(event,payload)=>{if(!channelRef.current||connection!=='connected')return;const result=await channelRef.current.send({type:'broadcast',event,payload:{...payload,from:myId,at:Date.now()}});if(result!=='ok')notify('Could not send update. Try again.')};
