@@ -229,9 +229,17 @@ export default function VibeRoom({video,onClose}){
 
       {!configured&&<div className="vibe-config-note" role="status">
         <b><AlertCircle size={13}/> Supabase setup required</b>
-        <p>Vibe Rooms need these two public client settings in your Vercel project:</p>
-        <code>VITE_SUPABASE_URL</code>
-        <code>VITE_SUPABASE_ANON_KEY</code>
+        <p>Vibe Rooms need both public client settings in your Vercel project. Add each variable separately:</p>
+        <div className="vibe-env-list">
+          <div className="vibe-env-item">
+            <span>Project URL</span>
+            <code>VITE_SUPABASE_URL</code>
+          </div>
+          <div className="vibe-env-item">
+            <span>Public anon / publishable key</span>
+            <code>VITE_SUPABASE_ANON_KEY</code>
+          </div>
+        </div>
         <p>In Supabase, create a project and copy its Project URL and anon (publishable) key. In Vercel, open Project → Settings → Environment Variables, add both names for Production (and Preview if needed), then redeploy.</p>
         <small>Never put a service_role or secret key in a VITE_ variable or commit it to GitHub.</small>
       </div>}
