@@ -647,3 +647,47 @@ body{background:#08080d}
 @keyframes creatorPulse{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
 @media(max-width:760px){.creator-note{grid-template-columns:65px minmax(0,1fr);gap:15px;margin:42px 0 24px;padding:20px 17px}.creator-note-orbit{width:62px;height:62px}.creator-note-orbit span{font-size:30px}.creator-note-orbit:before{inset:5px}.creator-note-orbit:after{inset:-5px}.creator-note-signature{grid-column:2;align-items:flex-start;padding:11px 0 0;border-left:0;border-top:1px solid #ffffff18}.creator-note-signature b{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.creator-note,.creator-note:before,.creator-note-orbit:before,.creator-note-orbit:after,.creator-note-orbit span,.creator-note-copy .eyebrow i{animation:none!important}}
+
+
+/* Playback-reactive mascot choreography: GPU-only transforms, no layout animation. */
+.boomer-art{
+  transform-origin:50% 91%;
+  transform:translate3d(0,0,0) rotate(0deg) scale(1);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  will-change:transform;
+  animation:vyra-mascot-idle 5.2s ease-in-out infinite;
+  transition:filter 420ms ease;
+}
+.boomer.is-dancing .boomer-art{
+  animation:vyra-mascot-groove 2.65s cubic-bezier(.37,0,.2,1) infinite;
+  filter:drop-shadow(0 0 6px #c77cff66) drop-shadow(0 0 13px #ff67bf2c);
+}
+.boomer.is-dancing .boomer-glow{
+  animation:vyra-mascot-dance-aura 2.65s ease-in-out infinite;
+}
+.boomer.is-idle .boomer-glow{
+  animation:vyra-diva-aura 5.4s ease-in-out infinite;
+}
+@keyframes vyra-mascot-idle{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.35deg) scale(1)}
+  50%{transform:translate3d(0,-2px,0) rotate(.35deg) scale(1.006)}
+}
+@keyframes vyra-mascot-groove{
+  0%,100%{transform:translate3d(0,0,0) rotate(-1deg) scale(1)}
+  25%{transform:translate3d(-1px,-2px,0) rotate(-.35deg) scale(1.004)}
+  50%{transform:translate3d(0,-5px,0) rotate(1deg) scale(1.008)}
+  75%{transform:translate3d(1px,-2px,0) rotate(.25deg) scale(1.004)}
+}
+@keyframes vyra-mascot-dance-aura{
+  0%,100%{opacity:.55;transform:translate3d(0,0,0) scale(.97)}
+  50%{opacity:.9;transform:translate3d(0,-2px,0) scale(1.035)}
+}
+@media(prefers-reduced-motion:reduce){
+  .boomer-art,.boomer.is-dancing .boomer-art,.boomer-glow,.boomer.is-dancing .boomer-glow{
+    animation:none!important;
+    transform:translate3d(0,0,0)!important;
+    transition:filter 500ms ease!important;
+  }
+  .boomer.is-dancing .boomer-art{filter:drop-shadow(0 0 4px #c77cff44)}
+}
