@@ -26,6 +26,7 @@ export default function VibeRoom({video,onClose}){
  const broadcast=(event,payload)=>channel.send({type:'broadcast',event,payload:{...payload,from:myId,at:Date.now()}});
  const updateMembers=()=>{const all=Object.values(channel.presenceState()).flat();setMembers(all);const ids=all.map(x=>x.memberId).filter(Boolean).sort();if(ids.length){setHost(current=>ids.includes(current)?current:ids[0])}};
  channel.on('presence',{event:'sync'},updateMembers).on('presence',{event:'join'},updateMembers).on('presence',{event:'leave'},updateMembers);
+ channel.on('broadcast',{event:'request-state'},({payload})=>{if(live&&payload?.from!==myId){window.dispatchEvent(new CustomEvent('vyra:request-player-state'))}});
  channel.on('broadcast',{event:'playback'},({payload})=>{if(!live||payload?.from===myId||!payload)return;const at=Number(payload.at)||0;if(at<=lastStateAt.current)return;lastStateAt.current=at;applying.current=true;window.dispatchEvent(new CustomEvent('vyra:room-command',{detail:{...payload,source:'remote'}}));setTimeout(()=>{applying.current=false},500)});
  channel.on('broadcast',{event:'queue'},({payload})=>{if(live&&payload?.from!==myId&&Array.isArray(payload.items))setQueue(payload.items)});
  channel.on('broadcast',{event:'settings'},({payload})=>{if(live&&payload?.from!==myId){if(payload.mode)setMode(payload.mode);if(payload.speed)setSpeed(payload.speed)}});
