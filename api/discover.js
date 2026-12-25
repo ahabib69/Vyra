@@ -75,6 +75,14 @@ async function attachVideoStats(key, videos) {
   });
 }
 
+function preferredChannels(videos, names) {
+  const filtered = videos.filter(video => {
+    const channel = String(video.channel || "").toLowerCase().trim();
+    return names.some(name => channel === name || channel.startsWith(name + " ") || channel.endsWith(" " + name));
+  });
+  return filtered.length >= Math.min(3, videos.length) ? filtered : videos;
+}
+
 function tagged(videos, tags) {
   return videos.map(video => ({ ...video, discoveryTags: tags }));
 }
@@ -121,12 +129,17 @@ export default async function handler(req, res) {
   };
 
   try {
-    const [bdNewsRaw, worldNewsRaw, bdEntertainmentRaw, worldEntertainmentRaw] = await Promise.all([
+    let [bdNewsRaw, worldNewsRaw, bdEntertainmentRaw, worldEntertainmentRaw] = await Promise.all([
       safeSearch({ query: "বাংলাদেশ খবর আজ সর্বশেষ খবর রাজনীতি অর্থনীতি", region: "BD", language: "bn", categoryId: "25", days: 14 }),
       safeSearch({ query: "world international news latest headlines", region: "US", language: "en", categoryId: "25", days: 14 }),
       safeSearch({ query: "বাংলাদেশ বিনোদন গান সিনেমা নাটক সেলিব্রিটি", region: "BD", language: "bn", categoryId: "24", days: 30 }),
       safeSearch({ query: "latest entertainment news movies music celebrity trailers", region: "US", language: "en", categoryId: "24", days: 30 })
     ]);
+
+    bdNewsRaw = preferredChannels(bdNewsRaw, ["star news", "dbc news", "somoy tv", "banglavision news", "channel 24", "jamuna tv", "independent television", "ekattor tv", "prothom alo", "the daily star", "news24", "ntv", "rtv", "bbc news bangla", "bdnews24.com"]);
+    worldNewsRaw = preferredChannels(worldNewsRaw, ["abc news", "nbc news", "bbc news", "cbs news", "cnn", "reuters", "associated press", "al jazeera", "dw news", "france 24", "sky news", "pbs newshour", "euronews", "banglavision news"]);
+    bdEntertainmentRaw = preferredChannels(bdEntertainmentRaw, ["hi feel", "star news", "dbc news", "somoy tv", "banglavision", "channel 24", "jamuna tv", "prothom alo", "the daily star", "rtv", "ntv"]);
+    worldEntertainmentRaw = preferredChannels(worldEntertainmentRaw, ["variety", "the hollywood reporter", "billboard", "people", "entertainment tonight", "access hollywood", "netflix", "t-series", "sony music", "zee music", "bollywood hungama", "film companion", "abc news", "bbc news"]);
 
     const rawAll = uniqueVideos([bdNewsRaw, worldNewsRaw, bdEntertainmentRaw, worldEntertainmentRaw]);
     const enriched = await attachVideoStats(key, rawAll);
