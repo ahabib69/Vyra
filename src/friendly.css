@@ -28,3 +28,60 @@
 @media(max-width:1000px){.sidebar{width:210px}.main{margin-left:210px;padding:0 20px}.browse-layout{display:block}.right-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:static;margin-top:22px}.right-feature{min-height:170px}.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.sidebar{width:270px;transform:translateX(-105%);transition:transform .25s;box-shadow:20px 0 60px #000c}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:0 15px}.topbar{height:64px;gap:8px}.crumb{display:none}.search{height:39px}.search kbd,.region-select,.language-select{display:none}.studio-chip,.room-chip{padding:8px}.studio-chip span,.room-chip span{display:none}.browse-layout{padding-top:16px}.section-title h2{font-size:22px}.feed-category-pills{padding-bottom:12px}.feed-category-pills button{padding:7px 11px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}.video-card{padding:5px;border-radius:11px}.video-meta h3,.video-title{font-size:9px}.right-rail{grid-template-columns:1fr 1fr;gap:9px}.right-feature{min-height:160px;padding:13px}.right-feature strong{font-size:19px}.right-feature small{font-size:9px}.right-widget{padding:12px}.right-widget>button>span{min-width:0}.right-widget>button strong{font-size:9px}.right-featured-video img{width:60px}.discovery-rail{margin-top:28px}.rail-track{grid-auto-columns:145px}.mobile-bottom-nav{display:flex}}
 @media(max-width:420px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.right-rail{grid-template-columns:1fr}.right-feature{min-height:145px}.right-widget{padding:10px}.right-featured-video img{width:76px}}
+
+/* VYRA streaming home — hero, live chart rows and instant hover previews */
+.spotlight-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:345px;margin:20px 0 30px;overflow:hidden;border:1px solid #9b75ff55;border-radius:20px;background:#101326;box-shadow:0 22px 65px #0007}
+.spotlight-media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#17152c}
+.spotlight-media iframe,.spotlight-media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.spotlight-media iframe{left:30%;width:80%;height:150%;top:-24%;opacity:.83;pointer-events:none}
+.spotlight-media img{opacity:.22;filter:saturate(1.25)}
+.spotlight-vignette{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090a13 0%,#090a13ed 27%,#090a13a8 58%,#090a1324 100%),linear-gradient(0deg,#090a13bc,transparent 72%)}
+.spotlight-copy{position:relative;max-width:650px;padding:36px 42px 39px}
+.spotlight-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #b89aff66;border-radius:40px;background:#251943b8;color:#d6c4ff;font-size:8px;font-weight:800;letter-spacing:1.4px}
+.spotlight-tag i{width:6px;height:6px;border-radius:50%;background:#42e1cb;box-shadow:0 0 12px #42e1cb}
+.spotlight-copy h1{max-width:620px;margin:18px 0 11px;color:#fff;font:800 clamp(29px,3.3vw,48px)/1.08 'Manrope';letter-spacing:-1.6px;text-shadow:0 4px 25px #0008;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.spotlight-copy p{color:#c0c2d8;font-size:10px;line-height:1.6;margin:0 0 19px}
+.spotlight-copy p span{color:#8f79ce;padding:0 5px}
+.watch-now{display:inline-flex;align-items:center;gap:9px;border:1px solid #c9b4ff;border-radius:11px;padding:12px 18px;background:linear-gradient(115deg,#a78bfa,#6d5af5);color:#fff;font-size:11px;font-weight:800;box-shadow:0 9px 28px #8758fa55;transition:transform .2s,box-shadow .2s}
+.watch-now:hover{transform:translateY(-2px);box-shadow:0 14px 34px #8758fa88}
+.spotlight-count{position:absolute;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;color:#d3c4ff}
+.spotlight-count b{font:800 32px 'Manrope';text-shadow:0 0 22px #a78bfa88}
+.spotlight-count span{font-size:7px;letter-spacing:1.5px;color:#b2a9d0}
+.trending-row,.regional-section{margin:30px 0 37px;min-width:0}
+.row-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:15px}
+.row-heading .eyebrow{font-size:8px;color:#858bad;letter-spacing:1.5px}
+.row-heading h2{margin:5px 0 0;color:#f2efff;font:800 25px 'Manrope';letter-spacing:-.8px}
+.row-heading h2 em{font-style:normal;color:#b89aff}
+.row-note{color:#858cab;font-size:9px}
+.row-heading>button{display:flex;align-items:center;gap:5px;padding:7px 0;border:0;background:none;color:#b89aff;font-size:9px}
+.trending-strip,.regional-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,252px);gap:14px;overflow-x:auto;overflow-y:hidden;padding:3px 3px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#6849b8 transparent}
+.trending-strip .preview-card,.regional-strip .preview-card{scroll-snap-align:start}
+.preview-card{min-width:0;overflow:hidden}
+.preview-thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.preview-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s,filter .4s}
+.preview-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;z-index:2}
+.preview-thumb .thumb-shade{z-index:3}
+.preview-thumb .play-overlay{z-index:4}
+.preview-thumb .duration-badge{position:absolute;z-index:5;right:8px;bottom:8px;padding:4px 6px;border:1px solid #ffffff2d;border-radius:5px;background:#080a15df;color:#fff;font-size:8px;font-weight:800}
+.preview-card:hover .preview-thumb img{transform:scale(1.06);filter:saturate(1.2)}
+.preview-card:hover{border-color:#a78bfa66}
+.preview-card .video-meta{align-items:flex-start;min-height:74px}
+.preview-meta-copy{min-width:0;flex:1}
+.preview-meta-copy .video-title{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font-weight:700}
+.preview-meta-copy p{margin:4px 0 4px}
+.video-stats{color:#8c91b0;font-size:8px}
+.video-stats span{padding:0 3px;color:#b89aff}
+.preview-card .save-btn{margin-top:1px}
+.browse-layout{padding-top:10px}
+.browse-main .section-title{margin-top:3px}
+.browse-main .video-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.browse-main .video-card{min-width:0}
+.browse-main .preview-thumb{aspect-ratio:16/9}
+.feed-category-pills{padding-bottom:14px}
+.feed-category-pills button{font-size:9px}
+.right-rail{padding-top:2px}
+.discovery-rail{margin-top:34px}
+@media(max-width:1250px){.spotlight-hero{min-height:315px}.spotlight-copy{padding:30px}.browse-main .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trending-strip,.regional-strip{grid-auto-columns:minmax(210px,235px)}}
+@media(max-width:1000px){.spotlight-hero{min-height:295px}.spotlight-copy{max-width:570px}.spotlight-media iframe{left:15%;width:95%}.browse-layout{display:block}.right-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:static;margin:24px 0}.browse-main .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.spotlight-hero{min-height:360px;margin:12px 0 23px;align-items:flex-end}.spotlight-media iframe{left:0;top:0;width:100%;height:100%;opacity:.5}.spotlight-vignette{background:linear-gradient(0deg,#090a13 0%,#090a13db 34%,#090a1355 100%)}.spotlight-copy{padding:22px 18px 28px}.spotlight-copy h1{font-size:29px;max-width:100%;-webkit-line-clamp:3}.spotlight-copy p{font-size:9px}.spotlight-count{right:14px;top:14px;bottom:auto}.spotlight-count b{font-size:24px}.spotlight-count span{font-size:6px}.row-heading h2{font-size:21px}.row-note{max-width:140px;text-align:right;font-size:8px}.trending-row,.regional-section{margin:23px 0 28px}.trending-strip,.regional-strip{grid-auto-columns:205px;gap:10px}.browse-main .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}.browse-main .video-card{padding:5px}.preview-card .video-title{font-size:9px}.video-stats{font-size:7px}.right-rail{grid-template-columns:1fr 1fr;gap:9px}.right-feature{min-height:145px}.right-widget{padding:11px}.browse-layout{padding-top:5px}}
+@media(max-width:420px){.spotlight-hero{min-height:340px}.spotlight-copy h1{font-size:25px}.spotlight-copy{padding:18px 14px 24px}.watch-now{padding:10px 14px}.browse-main .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trending-strip,.regional-strip{grid-auto-columns:190px}.right-rail{grid-template-columns:1fr 1fr}}
