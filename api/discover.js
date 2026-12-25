@@ -85,11 +85,18 @@ export default async function handler(req, res) {
       popularChart(key, "BD", "10")
     ]);
 
-    const bangladesh = uniqueVideos([bdNews]).slice(0, 18);
-    const world = uniqueVideos([usNews, inNews]).slice(0, 24);
-    const entertainment = uniqueVideos([bdEntertainment, usEntertainment, bdMusic]).slice(0, 24);
-    const trending = uniqueVideos([bdNews.slice(0, 5), usNews.slice(0, 4), bdEntertainment.slice(0, 5), inNews.slice(0, 3)]).slice(0, 18);
-    const pickedForYou = uniqueVideos([bdNews.slice(0, 7), bdEntertainment.slice(0, 6), usEntertainment.slice(0, 5), usNews.slice(0, 4), bdMusic.slice(0, 4), inNews.slice(0, 4)]).slice(0, 30);
+    const tagged = (videos, tags) => videos.map(video => ({ ...video, discoveryTags: tags }));
+    const bdNewsTagged = tagged(bdNews, ["Bangladesh", "News", "Current affairs"]);
+    const usNewsTagged = tagged(usNews, ["International", "World", "News"]);
+    const inNewsTagged = tagged(inNews, ["International", "South Asia", "News"]);
+    const bdEntertainmentTagged = tagged(bdEntertainment, ["Bangladesh", "Entertainment", "Culture"]);
+    const usEntertainmentTagged = tagged(usEntertainment, ["International", "Entertainment", "Movies"]);
+    const bdMusicTagged = tagged(bdMusic, ["Bangladesh", "Entertainment", "Music"]);
+    const bangladesh = uniqueVideos([bdNewsTagged]).slice(0, 18);
+    const world = uniqueVideos([usNewsTagged, inNewsTagged]).slice(0, 24);
+    const entertainment = uniqueVideos([bdEntertainmentTagged, usEntertainmentTagged, bdMusicTagged]).slice(0, 24);
+    const trending = uniqueVideos([bdNewsTagged.slice(0, 5), usNewsTagged.slice(0, 4), bdEntertainmentTagged.slice(0, 5), inNewsTagged.slice(0, 3)]).slice(0, 18);
+    const pickedForYou = uniqueVideos([bdNewsTagged.slice(0, 7), bdEntertainmentTagged.slice(0, 6), usEntertainmentTagged.slice(0, 5), usNewsTagged.slice(0, 4), bdMusicTagged.slice(0, 4), inNewsTagged.slice(0, 4)]).slice(0, 30);
     const data = {
       bangladesh, world, entertainment, trending, pickedForYou,
       generatedAt: new Date().toISOString(), region,
