@@ -1,4 +1,4 @@
-const CACHE_TTL = 30 * 60 * 1000;
+const CACHE_TTL = 2 * 60 * 60 * 1000;
 const cache = new Map();
 
 function ago(days) {
@@ -99,7 +99,7 @@ export default async function handler(req, res) {
   const cacheKey = "regional-discover-v2";
   const cached = cache.get(cacheKey);
   if (cached && Date.now() - cached.at < CACHE_TTL) {
-    res.setHeader("Cache-Control", "public, s-maxage=1800, stale-while-revalidate=3600");
+    res.setHeader("Cache-Control", "public, s-maxage=7200, stale-while-revalidate=14400");
     return res.status(200).json(cached.data);
   }
 
