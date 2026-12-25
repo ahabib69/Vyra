@@ -1,0 +1,106 @@
+const REGIONS = new Set(["BD", "US", "IN"]);
+const CACHE_TTL = 10 * 60 * 1000;
+const cache = new Map();
+
+function videoFrom(item) {
+  const snippet = item.snippet || {};
+  const id = typeof item.id === "string" ? item.id : item.id?.videoId;
+  if (!id) return null;
+  return {
+    id,
+    title: snippet.title || "Untitled video",
+    channel: snippet.channelTitle || "YouTube creator",
+    description: snippet.description || "",
+    publishedAt: snippet.publishedAt || null,
+    thumbnail: snippet.thumbnails?.maxres?.url ||
+      snippet.thumbnails?.standard?.url ||
+      snippet.thumbnails?.high?.url ||
+      snippet.thumbnails?.medium?.url ||
+      `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    viewCount: Number(item.statistics?.viewCount || 0),
+    likeCount: Number(item.statistics?.likeCount || 0),
+    duration: item.contentDetails?.duration || "",
+    categoryId: snippet.categoryId || ""
+  };
+}
+
+async function popularChart(key, region, categoryId) {
+  const params = new URLSearchParams({
+    part: "snippet,contentDetails,statistics",
+    chart: "mostPopular",
+    regionCode: region,
+    videoCategoryId: categoryId,
+    maxResults: "50",
+    key
+  });
+  const response = await fetch("https://www.googleapis.com/youtube/v3/videos?" + params.toString());
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error(data?.error?.message || `YouTube chart unavailable for ${region}/${categoryId}`);
+  }
+  const videos = (data.items || []).map(videoFrom).filter(Boolean);
+  const fresh = videos.filter(video => {
+    if (!video.publishedAt) return true;
+    return Date.now() - Date.parse(video.publishedAt) <= 45 * 24 * 60 * 60 * 1000;
+  });
+  return fresh.length >= 6 ? fresh : videos;
+}
+
+function uniqueVideos(groups) {
+  const seen = new Set();
+  return groups.flat().filter(video => {
+    if (!video || seen.has(video.id)) return false;
+    seen.add(video.id);
+    return true;
+  });
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+  const requested = String(req.query.region || "BD").toUpperCase();
+  const region = REGIONS.has(requested) ? requested : "BD";
+  const cacheKey = "home:" + region;
+  const cached = cache.get(cacheKey);
+  if (cached && Date.now() - cached.at < CACHE_TTL) {
+    res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=1800");
+    return res.status(200).json(cached.data);
+  }
+
+  const key = process.env.YOUTUBE_API_KEY;
+  if (!key) {
+    return res.status(200).json({
+      bangladesh: [], world: [], entertainment: [], trending: [], pickedForYou: [],
+      degraded: true,
+      notice: "Live discovery is not configured yet. Add YOUTUBE_API_KEY in Vercel to show current regional trends."
+    });
+  }
+
+  try {
+    const [bdNews, usNews, inNews, bdEntertainment, usEntertainment, bdMusic] = await Promise.all([
+      popularChart(key, "BD", "25"),
+      popularChart(key, "US", "25"),
+      popularChart(key, "IN", "25"),
+      popularChart(key, "BD", "24"),
+      popularChart(key, "US", "24"),
+      popularChart(key, "BD", "10")
+    ]);
+
+    const bangladesh = uniqueVideos([bdNews]).slice(0, 18);
+    const world = uniqueVideos([usNews, inNews]).slice(0, 24);
+    const entertainment = uniqueVideos([bdEntertainment, usEntertainment, bdMusic]).slice(0, 24);
+    const trending = uniqueVideos([bdNews.slice(0, 5), usNews.slice(0, 4), bdEntertainment.slice(0, 5), inNews.slice(0, 3)]).slice(0, 18);
+    const pickedForYou = uniqueVideos([bdNews.slice(0, 7), bdEntertainment.slice(0, 6), usEntertainment.slice(0, 5), usNews.slice(0, 4), bdMusic.slice(0, 4), inNews.slice(0, 4)]).slice(0, 30);
+    const data = {
+      bangladesh, world, entertainment, trending, pickedForYou,
+      generatedAt: new Date().toISOString(), region,
+      sources: { bangladesh: "YouTube Most Popular · Bangladesh · News & Politics", world: "YouTube Most Popular · US and India · News & Politics", entertainment: "YouTube Most Popular · Bangladesh and US · Entertainment and Music" },
+      degraded: false
+    };
+    cache.set(cacheKey, { at: Date.now(), data });
+    if (cache.size > 20) cache.delete(cache.keys().next().value);
+    res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=1800");
+    return res.status(200).json(data);
+  } catch (error) {
+    return res.status(502).json({ error: error.message || "Could not load current regional trends." });
+  }
+}
