@@ -76,13 +76,17 @@ export default async function handler(req, res) {
   }
 
   try {
+    const safeChart = async (chartRegion, categoryId) => {
+      try { return await popularChart(key, chartRegion, categoryId); }
+      catch (error) { console.warn("VYRA chart unavailable:", chartRegion, categoryId, error.message); return []; }
+    };
     const [bdNews, usNews, inNews, bdEntertainment, usEntertainment, bdMusic] = await Promise.all([
-      popularChart(key, "BD", "25"),
-      popularChart(key, "US", "25"),
-      popularChart(key, "IN", "25"),
-      popularChart(key, "BD", "24"),
-      popularChart(key, "US", "24"),
-      popularChart(key, "BD", "10")
+      safeChart("BD", "25"),
+      safeChart("US", "25"),
+      safeChart("IN", "25"),
+      safeChart("BD", "24"),
+      safeChart("US", "24"),
+      safeChart("BD", "10")
     ]);
 
     const tagged = (videos, tags) => videos.map(video => ({ ...video, discoveryTags: tags }));
